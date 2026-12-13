@@ -183,6 +183,18 @@ model ApiError {
 model HealthUnavailable { @statusCode status: 503; @body body: Health; }
 @route("/health") @get @useAuth(NoAuth) op health(): Health | HealthUnavailable;
 
+model ChannelVersion {
+  channelId: Id;
+  @doc("Opaque equality token for the channel and its ordered items or tasks.")
+  version: string;
+}
+model SyncState {
+  lists: ChannelVersion[];
+  inventories: ChannelVersion[];
+  reminders: ChannelVersion[];
+}
+@route("/v1/sync-state") @get op getSyncState(...RequestOptions): SyncState | Failure;
+
 @route("/v1/lists") @get op listListChannels(...RequestOptions): ListChannel[] | Failure;
 @route("/v1/lists/{channelId}") @get op getListChannel(...RequestOptions, @path channelId: PathId): ListChannel | Failure;
 @route("/v1/lists/{channelId}") @put op createListChannel(...RequestOptions, ...OutputActorHeaders, @path channelId: PathId, @body body: ListChannelInput): ListChannel | Failure;

@@ -4093,6 +4093,60 @@ paths:
             application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
+  /v1/sync-state:
+    get:
+      operationId: getSyncState
+      parameters:
+        - $ref: '#/components/parameters/RequestOptions'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncState'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '409':
+          description: The request conflicts with the current state of the server.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '422':
+          description: Client error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '500':
+          description: Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '503':
+          description: Service unavailable.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
 security:
   - BearerAuth: []
 components:
@@ -4273,6 +4327,17 @@ components:
           allOf:
             - $ref: '#/components/schemas/Id'
           nullable: true
+    ChannelVersion:
+      type: object
+      required:
+        - channelId
+        - version
+      properties:
+        channelId:
+          $ref: '#/components/schemas/Id'
+        version:
+          type: string
+          description: Opaque equality token for the channel and its ordered items or tasks.
     CompleteTaskInput:
       type: object
       required:
@@ -5244,6 +5309,25 @@ components:
           $ref: '#/components/schemas/Revision'
         position:
           $ref: '#/components/schemas/NonnegativeInteger'
+    SyncState:
+      type: object
+      required:
+        - lists
+        - inventories
+        - reminders
+      properties:
+        lists:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChannelVersion'
+        inventories:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChannelVersion'
+        reminders:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChannelVersion'
     TaskDisplay:
       type: object
       required:

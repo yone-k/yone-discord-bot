@@ -5082,6 +5082,8 @@ components:
         - category
         - id
         - channelId
+        - createdAt
+        - updatedAt
         - position
       properties:
         name:
@@ -5098,6 +5100,16 @@ components:
           description: Existing opaque ID.
         channelId:
           $ref: '#/components/schemas/Id'
+        createdAt:
+          type: string
+          allOf:
+            - $ref: '#/components/schemas/Timestamp'
+          nullable: true
+        updatedAt:
+          type: string
+          allOf:
+            - $ref: '#/components/schemas/Timestamp'
+          nullable: true
         position:
           $ref: '#/components/schemas/NonnegativeInteger'
     StoredListItem:
@@ -5110,6 +5122,8 @@ components:
         - id
         - channelId
         - lastNotifiedAt
+        - createdAt
+        - updatedAt
         - position
       properties:
         name:
@@ -5129,6 +5143,16 @@ components:
         channelId:
           $ref: '#/components/schemas/Id'
         lastNotifiedAt:
+          type: string
+          allOf:
+            - $ref: '#/components/schemas/Timestamp'
+          nullable: true
+        createdAt:
+          type: string
+          allOf:
+            - $ref: '#/components/schemas/Timestamp'
+          nullable: true
+        updatedAt:
           type: string
           allOf:
             - $ref: '#/components/schemas/Timestamp'

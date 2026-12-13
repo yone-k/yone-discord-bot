@@ -1660,6 +1660,8 @@ type InventoryItemMutation struct {
 	category      *string
 	position      *int
 	addposition   *int
+	created_at    *time.Time
+	updated_at    *time.Time
 	clearedFields map[string]struct{}
 	done          bool
 	oldValue      func(context.Context) (*InventoryItem, error)
@@ -2019,6 +2021,104 @@ func (m *InventoryItemMutation) ResetPosition() {
 	m.addposition = nil
 }
 
+// SetCreatedAt sets the "created_at" field.
+func (m *InventoryItemMutation) SetCreatedAt(t time.Time) {
+	m.created_at = &t
+}
+
+// CreatedAt returns the value of the "created_at" field in the mutation.
+func (m *InventoryItemMutation) CreatedAt() (r time.Time, exists bool) {
+	v := m.created_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedAt returns the old "created_at" field's value of the InventoryItem entity.
+// If the InventoryItem object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InventoryItemMutation) OldCreatedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedAt: %w", err)
+	}
+	return oldValue.CreatedAt, nil
+}
+
+// ClearCreatedAt clears the value of the "created_at" field.
+func (m *InventoryItemMutation) ClearCreatedAt() {
+	m.created_at = nil
+	m.clearedFields[inventoryitem.FieldCreatedAt] = struct{}{}
+}
+
+// CreatedAtCleared returns if the "created_at" field was cleared in this mutation.
+func (m *InventoryItemMutation) CreatedAtCleared() bool {
+	_, ok := m.clearedFields[inventoryitem.FieldCreatedAt]
+	return ok
+}
+
+// ResetCreatedAt resets all changes to the "created_at" field.
+func (m *InventoryItemMutation) ResetCreatedAt() {
+	m.created_at = nil
+	delete(m.clearedFields, inventoryitem.FieldCreatedAt)
+}
+
+// SetUpdatedAt sets the "updated_at" field.
+func (m *InventoryItemMutation) SetUpdatedAt(t time.Time) {
+	m.updated_at = &t
+}
+
+// UpdatedAt returns the value of the "updated_at" field in the mutation.
+func (m *InventoryItemMutation) UpdatedAt() (r time.Time, exists bool) {
+	v := m.updated_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUpdatedAt returns the old "updated_at" field's value of the InventoryItem entity.
+// If the InventoryItem object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *InventoryItemMutation) OldUpdatedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUpdatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUpdatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUpdatedAt: %w", err)
+	}
+	return oldValue.UpdatedAt, nil
+}
+
+// ClearUpdatedAt clears the value of the "updated_at" field.
+func (m *InventoryItemMutation) ClearUpdatedAt() {
+	m.updated_at = nil
+	m.clearedFields[inventoryitem.FieldUpdatedAt] = struct{}{}
+}
+
+// UpdatedAtCleared returns if the "updated_at" field was cleared in this mutation.
+func (m *InventoryItemMutation) UpdatedAtCleared() bool {
+	_, ok := m.clearedFields[inventoryitem.FieldUpdatedAt]
+	return ok
+}
+
+// ResetUpdatedAt resets all changes to the "updated_at" field.
+func (m *InventoryItemMutation) ResetUpdatedAt() {
+	m.updated_at = nil
+	delete(m.clearedFields, inventoryitem.FieldUpdatedAt)
+}
+
 // Where appends a list predicates to the InventoryItemMutation builder.
 func (m *InventoryItemMutation) Where(ps ...predicate.InventoryItem) {
 	m.predicates = append(m.predicates, ps...)
@@ -2053,7 +2153,7 @@ func (m *InventoryItemMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *InventoryItemMutation) Fields() []string {
-	fields := make([]string, 0, 6)
+	fields := make([]string, 0, 8)
 	if m.legacy_id != nil {
 		fields = append(fields, inventoryitem.FieldLegacyID)
 	}
@@ -2071,6 +2171,12 @@ func (m *InventoryItemMutation) Fields() []string {
 	}
 	if m.position != nil {
 		fields = append(fields, inventoryitem.FieldPosition)
+	}
+	if m.created_at != nil {
+		fields = append(fields, inventoryitem.FieldCreatedAt)
+	}
+	if m.updated_at != nil {
+		fields = append(fields, inventoryitem.FieldUpdatedAt)
 	}
 	return fields
 }
@@ -2092,6 +2198,10 @@ func (m *InventoryItemMutation) Field(name string) (ent.Value, bool) {
 		return m.Category()
 	case inventoryitem.FieldPosition:
 		return m.Position()
+	case inventoryitem.FieldCreatedAt:
+		return m.CreatedAt()
+	case inventoryitem.FieldUpdatedAt:
+		return m.UpdatedAt()
 	}
 	return nil, false
 }
@@ -2113,6 +2223,10 @@ func (m *InventoryItemMutation) OldField(ctx context.Context, name string) (ent.
 		return m.OldCategory(ctx)
 	case inventoryitem.FieldPosition:
 		return m.OldPosition(ctx)
+	case inventoryitem.FieldCreatedAt:
+		return m.OldCreatedAt(ctx)
+	case inventoryitem.FieldUpdatedAt:
+		return m.OldUpdatedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown InventoryItem field %s", name)
 }
@@ -2164,6 +2278,20 @@ func (m *InventoryItemMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetPosition(v)
 		return nil
+	case inventoryitem.FieldCreatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedAt(v)
+		return nil
+	case inventoryitem.FieldUpdatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUpdatedAt(v)
+		return nil
 	}
 	return fmt.Errorf("unknown InventoryItem field %s", name)
 }
@@ -2212,6 +2340,12 @@ func (m *InventoryItemMutation) ClearedFields() []string {
 	if m.FieldCleared(inventoryitem.FieldCategory) {
 		fields = append(fields, inventoryitem.FieldCategory)
 	}
+	if m.FieldCleared(inventoryitem.FieldCreatedAt) {
+		fields = append(fields, inventoryitem.FieldCreatedAt)
+	}
+	if m.FieldCleared(inventoryitem.FieldUpdatedAt) {
+		fields = append(fields, inventoryitem.FieldUpdatedAt)
+	}
 	return fields
 }
 
@@ -2228,6 +2362,12 @@ func (m *InventoryItemMutation) ClearField(name string) error {
 	switch name {
 	case inventoryitem.FieldCategory:
 		m.ClearCategory()
+		return nil
+	case inventoryitem.FieldCreatedAt:
+		m.ClearCreatedAt()
+		return nil
+	case inventoryitem.FieldUpdatedAt:
+		m.ClearUpdatedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown InventoryItem nullable field %s", name)
@@ -2254,6 +2394,12 @@ func (m *InventoryItemMutation) ResetField(name string) error {
 		return nil
 	case inventoryitem.FieldPosition:
 		m.ResetPosition()
+		return nil
+	case inventoryitem.FieldCreatedAt:
+		m.ResetCreatedAt()
+		return nil
+	case inventoryitem.FieldUpdatedAt:
+		m.ResetUpdatedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown InventoryItem field %s", name)
@@ -2946,6 +3092,8 @@ type ListItemMutation struct {
 	last_notified_at *time.Time
 	position         *int
 	addposition      *int
+	created_at       *time.Time
+	updated_at       *time.Time
 	clearedFields    map[string]struct{}
 	done             bool
 	oldValue         func(context.Context) (*ListItem, error)
@@ -3367,6 +3515,104 @@ func (m *ListItemMutation) ResetPosition() {
 	m.addposition = nil
 }
 
+// SetCreatedAt sets the "created_at" field.
+func (m *ListItemMutation) SetCreatedAt(t time.Time) {
+	m.created_at = &t
+}
+
+// CreatedAt returns the value of the "created_at" field in the mutation.
+func (m *ListItemMutation) CreatedAt() (r time.Time, exists bool) {
+	v := m.created_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldCreatedAt returns the old "created_at" field's value of the ListItem entity.
+// If the ListItem object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *ListItemMutation) OldCreatedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldCreatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldCreatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldCreatedAt: %w", err)
+	}
+	return oldValue.CreatedAt, nil
+}
+
+// ClearCreatedAt clears the value of the "created_at" field.
+func (m *ListItemMutation) ClearCreatedAt() {
+	m.created_at = nil
+	m.clearedFields[listitem.FieldCreatedAt] = struct{}{}
+}
+
+// CreatedAtCleared returns if the "created_at" field was cleared in this mutation.
+func (m *ListItemMutation) CreatedAtCleared() bool {
+	_, ok := m.clearedFields[listitem.FieldCreatedAt]
+	return ok
+}
+
+// ResetCreatedAt resets all changes to the "created_at" field.
+func (m *ListItemMutation) ResetCreatedAt() {
+	m.created_at = nil
+	delete(m.clearedFields, listitem.FieldCreatedAt)
+}
+
+// SetUpdatedAt sets the "updated_at" field.
+func (m *ListItemMutation) SetUpdatedAt(t time.Time) {
+	m.updated_at = &t
+}
+
+// UpdatedAt returns the value of the "updated_at" field in the mutation.
+func (m *ListItemMutation) UpdatedAt() (r time.Time, exists bool) {
+	v := m.updated_at
+	if v == nil {
+		return
+	}
+	return *v, true
+}
+
+// OldUpdatedAt returns the old "updated_at" field's value of the ListItem entity.
+// If the ListItem object wasn't provided to the builder, the object is fetched from the database.
+// An error is returned if the mutation operation is not UpdateOne, or the database query fails.
+func (m *ListItemMutation) OldUpdatedAt(ctx context.Context) (v *time.Time, err error) {
+	if !m.op.Is(OpUpdateOne) {
+		return v, errors.New("OldUpdatedAt is only allowed on UpdateOne operations")
+	}
+	if m.id == nil || m.oldValue == nil {
+		return v, errors.New("OldUpdatedAt requires an ID field in the mutation")
+	}
+	oldValue, err := m.oldValue(ctx)
+	if err != nil {
+		return v, fmt.Errorf("querying old value for OldUpdatedAt: %w", err)
+	}
+	return oldValue.UpdatedAt, nil
+}
+
+// ClearUpdatedAt clears the value of the "updated_at" field.
+func (m *ListItemMutation) ClearUpdatedAt() {
+	m.updated_at = nil
+	m.clearedFields[listitem.FieldUpdatedAt] = struct{}{}
+}
+
+// UpdatedAtCleared returns if the "updated_at" field was cleared in this mutation.
+func (m *ListItemMutation) UpdatedAtCleared() bool {
+	_, ok := m.clearedFields[listitem.FieldUpdatedAt]
+	return ok
+}
+
+// ResetUpdatedAt resets all changes to the "updated_at" field.
+func (m *ListItemMutation) ResetUpdatedAt() {
+	m.updated_at = nil
+	delete(m.clearedFields, listitem.FieldUpdatedAt)
+}
+
 // Where appends a list predicates to the ListItemMutation builder.
 func (m *ListItemMutation) Where(ps ...predicate.ListItem) {
 	m.predicates = append(m.predicates, ps...)
@@ -3401,7 +3647,7 @@ func (m *ListItemMutation) Type() string {
 // order to get all numeric fields that were incremented/decremented, call
 // AddedFields().
 func (m *ListItemMutation) Fields() []string {
-	fields := make([]string, 0, 7)
+	fields := make([]string, 0, 9)
 	if m.channel_id != nil {
 		fields = append(fields, listitem.FieldChannelID)
 	}
@@ -3422,6 +3668,12 @@ func (m *ListItemMutation) Fields() []string {
 	}
 	if m.position != nil {
 		fields = append(fields, listitem.FieldPosition)
+	}
+	if m.created_at != nil {
+		fields = append(fields, listitem.FieldCreatedAt)
+	}
+	if m.updated_at != nil {
+		fields = append(fields, listitem.FieldUpdatedAt)
 	}
 	return fields
 }
@@ -3445,6 +3697,10 @@ func (m *ListItemMutation) Field(name string) (ent.Value, bool) {
 		return m.LastNotifiedAt()
 	case listitem.FieldPosition:
 		return m.Position()
+	case listitem.FieldCreatedAt:
+		return m.CreatedAt()
+	case listitem.FieldUpdatedAt:
+		return m.UpdatedAt()
 	}
 	return nil, false
 }
@@ -3468,6 +3724,10 @@ func (m *ListItemMutation) OldField(ctx context.Context, name string) (ent.Value
 		return m.OldLastNotifiedAt(ctx)
 	case listitem.FieldPosition:
 		return m.OldPosition(ctx)
+	case listitem.FieldCreatedAt:
+		return m.OldCreatedAt(ctx)
+	case listitem.FieldUpdatedAt:
+		return m.OldUpdatedAt(ctx)
 	}
 	return nil, fmt.Errorf("unknown ListItem field %s", name)
 }
@@ -3526,6 +3786,20 @@ func (m *ListItemMutation) SetField(name string, value ent.Value) error {
 		}
 		m.SetPosition(v)
 		return nil
+	case listitem.FieldCreatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetCreatedAt(v)
+		return nil
+	case listitem.FieldUpdatedAt:
+		v, ok := value.(time.Time)
+		if !ok {
+			return fmt.Errorf("unexpected type %T for field %s", value, name)
+		}
+		m.SetUpdatedAt(v)
+		return nil
 	}
 	return fmt.Errorf("unknown ListItem field %s", name)
 }
@@ -3580,6 +3854,12 @@ func (m *ListItemMutation) ClearedFields() []string {
 	if m.FieldCleared(listitem.FieldLastNotifiedAt) {
 		fields = append(fields, listitem.FieldLastNotifiedAt)
 	}
+	if m.FieldCleared(listitem.FieldCreatedAt) {
+		fields = append(fields, listitem.FieldCreatedAt)
+	}
+	if m.FieldCleared(listitem.FieldUpdatedAt) {
+		fields = append(fields, listitem.FieldUpdatedAt)
+	}
 	return fields
 }
 
@@ -3602,6 +3882,12 @@ func (m *ListItemMutation) ClearField(name string) error {
 		return nil
 	case listitem.FieldLastNotifiedAt:
 		m.ClearLastNotifiedAt()
+		return nil
+	case listitem.FieldCreatedAt:
+		m.ClearCreatedAt()
+		return nil
+	case listitem.FieldUpdatedAt:
+		m.ClearUpdatedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown ListItem nullable field %s", name)
@@ -3631,6 +3917,12 @@ func (m *ListItemMutation) ResetField(name string) error {
 		return nil
 	case listitem.FieldPosition:
 		m.ResetPosition()
+		return nil
+	case listitem.FieldCreatedAt:
+		m.ResetCreatedAt()
+		return nil
+	case listitem.FieldUpdatedAt:
+		m.ResetUpdatedAt()
 		return nil
 	}
 	return fmt.Errorf("unknown ListItem field %s", name)

@@ -71,10 +71,10 @@ func mapRemindChannel(c domain.RemindChannelSettings) api.RemindChannel {
 	return api.RemindChannel{ChannelId: c.ChannelID, MessageId: toNullable(c.MessageID), ListTitle: c.ListTitle, OperationLogThreadId: toNullable(c.OperationLogThreadID), RemindNoticeThreadId: toNullable(c.RemindNoticeThreadID), RemindNoticeMessageId: toNullable(c.RemindNoticeMessageID), LinkedInventoryChannelId: toNullable(c.LinkedInventoryChannelID)}
 }
 func mapListItem(i domain.ListItem) api.StoredListItem {
-	return api.StoredListItem{Id: i.ID, ChannelId: i.ChannelID, Name: i.Name, Category: toNullable(i.Category), Until: toNullable(i.Until), IsCompleted: i.IsCompleted, LastNotifiedAt: mapNullableTimestamp(i.LastNotifiedAt), Position: int32(i.Position)}
+	return api.StoredListItem{Id: i.ID, ChannelId: i.ChannelID, Name: i.Name, Category: toNullable(i.Category), Until: toNullable(i.Until), IsCompleted: i.IsCompleted, LastNotifiedAt: mapNullableTimestamp(i.LastNotifiedAt), CreatedAt: mapNullableTimestamp(i.CreatedAt), UpdatedAt: mapNullableTimestamp(i.UpdatedAt), Position: int32(i.Position)}
 }
 func mapInventoryItem(i domain.InventoryItem) api.StoredInventoryItem {
-	return api.StoredInventoryItem{Id: i.ID, ChannelId: i.ChannelID, Name: i.Name, Stock: i.Stock.String(), Category: toNullable(i.Category), Position: int32(i.Position)}
+	return api.StoredInventoryItem{Id: i.ID, ChannelId: i.ChannelID, Name: i.Name, Stock: i.Stock.String(), Category: toNullable(i.Category), CreatedAt: mapNullableTimestamp(i.CreatedAt), UpdatedAt: mapNullableTimestamp(i.UpdatedAt), Position: int32(i.Position)}
 }
 func mapTask(t domain.RemindTask) api.StoredRemindTask {
 	items := make([]api.InventoryConsumption, len(t.InventoryItems))

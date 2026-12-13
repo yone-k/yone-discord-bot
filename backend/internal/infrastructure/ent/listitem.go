@@ -31,7 +31,11 @@ type ListItem struct {
 	// LastNotifiedAt holds the value of the "last_notified_at" field.
 	LastNotifiedAt *time.Time `json:"last_notified_at,omitempty"`
 	// Position holds the value of the "position" field.
-	Position     int `json:"position,omitempty"`
+	Position int `json:"position,omitempty"`
+	// CreatedAt holds the value of the "created_at" field.
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// UpdatedAt holds the value of the "updated_at" field.
+	UpdatedAt    *time.Time `json:"updated_at,omitempty"`
 	selectValues sql.SelectValues
 }
 
@@ -46,7 +50,7 @@ func (*ListItem) scanValues(columns []string) ([]any, error) {
 			values[i] = new(sql.NullInt64)
 		case listitem.FieldChannelID, listitem.FieldName, listitem.FieldCategory:
 			values[i] = new(sql.NullString)
-		case listitem.FieldUntil, listitem.FieldLastNotifiedAt:
+		case listitem.FieldUntil, listitem.FieldLastNotifiedAt, listitem.FieldCreatedAt, listitem.FieldUpdatedAt:
 			values[i] = new(sql.NullTime)
 		case listitem.FieldID:
 			values[i] = new(uuid.UUID)
@@ -116,6 +120,20 @@ func (_m *ListItem) assignValues(columns []string, values []any) error {
 			} else if value.Valid {
 				_m.Position = int(value.Int64)
 			}
+		case listitem.FieldCreatedAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field created_at", values[i])
+			} else if value.Valid {
+				_m.CreatedAt = new(time.Time)
+				*_m.CreatedAt = value.Time
+			}
+		case listitem.FieldUpdatedAt:
+			if value, ok := values[i].(*sql.NullTime); !ok {
+				return fmt.Errorf("unexpected type %T for field updated_at", values[i])
+			} else if value.Valid {
+				_m.UpdatedAt = new(time.Time)
+				*_m.UpdatedAt = value.Time
+			}
 		default:
 			_m.selectValues.Set(columns[i], values[i])
 		}
@@ -178,6 +196,16 @@ func (_m *ListItem) String() string {
 	builder.WriteString(", ")
 	builder.WriteString("position=")
 	builder.WriteString(fmt.Sprintf("%v", _m.Position))
+	builder.WriteString(", ")
+	if v := _m.CreatedAt; v != nil {
+		builder.WriteString("created_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
+	builder.WriteString(", ")
+	if v := _m.UpdatedAt; v != nil {
+		builder.WriteString("updated_at=")
+		builder.WriteString(v.Format(time.ANSIC))
+	}
 	builder.WriteByte(')')
 	return builder.String()
 }

@@ -65,7 +65,7 @@ func (r *repository) GetList(ctx context.Context, id string, lock bool) (*domain
 			s := v.Until.Format("2006-01-02")
 			until = &s
 		}
-		out.Items = append(out.Items, domain.ListItem{ID: v.ID.String(), ChannelID: v.ChannelID, Name: v.Name, Category: v.Category, Until: until, IsCompleted: v.IsCompleted, LastNotifiedAt: utcPtr(v.LastNotifiedAt), Position: v.Position})
+		out.Items = append(out.Items, domain.ListItem{ID: v.ID.String(), ChannelID: v.ChannelID, Name: v.Name, Category: v.Category, Until: until, IsCompleted: v.IsCompleted, LastNotifiedAt: utcPtr(v.LastNotifiedAt), CreatedAt: utcPtr(v.CreatedAt), UpdatedAt: utcPtr(v.UpdatedAt), Position: v.Position})
 	}
 	return out, nil
 }
@@ -103,7 +103,9 @@ func (r *repository) PutList(ctx context.Context, v *domain.List) error {
 			}
 		}
 	}
-	for _, i := range v.Items {
+	now := time.Now().UTC().Truncate(time.Millisecond)
+	for n := range v.Items {
+		i := &v.Items[n]
 		uid, e := uuid.Parse(i.ID)
 		if e != nil {
 			return e
@@ -117,13 +119,20 @@ func (r *repository) PutList(ctx context.Context, v *domain.List) error {
 			until = &d
 		}
 		if old[i.ID] == nil {
-			_, e = r.client.ListItem.Create().SetID(uid).SetChannelID(c.ChannelID).SetName(i.Name).SetNillableCategory(i.Category).SetNillableUntil(until).SetIsCompleted(i.IsCompleted).SetNillableLastNotifiedAt(i.LastNotifiedAt).SetPosition(i.Position).Save(ctx)
+			i.CreatedAt, i.UpdatedAt = &now, nil
+			_, e = r.client.ListItem.Create().SetID(uid).SetChannelID(c.ChannelID).SetName(i.Name).SetNillableCategory(i.Category).SetNillableUntil(until).SetIsCompleted(i.IsCompleted).SetNillableLastNotifiedAt(i.LastNotifiedAt).SetCreatedAt(now).SetPosition(i.Position).Save(ctx)
 		} else {
 			prior := old[i.ID]
-			if prior.Name == i.Name && equalOptional(prior.Category, i.Category) && equalDate(prior.Until, until) && prior.IsCompleted == i.IsCompleted && equalTimestamp(prior.LastNotifiedAt, i.LastNotifiedAt) && prior.Position == i.Position {
+			i.CreatedAt, i.UpdatedAt = utcPtr(prior.CreatedAt), utcPtr(prior.UpdatedAt)
+			changed := prior.Name != i.Name || !equalOptional(prior.Category, i.Category) || !equalDate(prior.Until, until) || prior.IsCompleted != i.IsCompleted
+			if !changed && equalTimestamp(prior.LastNotifiedAt, i.LastNotifiedAt) && prior.Position == i.Position {
 				continue
 			}
 			update := r.client.ListItem.UpdateOneID(uid).SetName(i.Name).SetIsCompleted(i.IsCompleted).SetPosition(i.Position)
+			if changed {
+				update.SetUpdatedAt(now)
+				i.UpdatedAt = &now
+			}
 			setNullable(i.Category, update.SetCategory, update.ClearCategory)
 			setNullable(until, update.SetUntil, update.ClearUntil)
 			setNullable(i.LastNotifiedAt, update.SetLastNotifiedAt, update.ClearLastNotifiedAt)

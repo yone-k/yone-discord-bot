@@ -43,7 +43,7 @@ model ListChannelInput { channelId: Id; listTitle: string; defaultCategory: stri
 model InventoryChannelInput { ...ListChannelInput; }
 model RemindChannelInput { channelId: Id; listTitle: string; linkedInventoryChannelId: Id | null; }
 model ListEditItem { name: string; category: string | null; until: BusinessDate | null; isCompleted: boolean; }
-model StoredListItem { ...ListEditItem; id: Id; channelId: Id; lastNotifiedAt: Timestamp | null; position: NonnegativeInteger; }
+model StoredListItem { ...ListEditItem; id: Id; channelId: Id; lastNotifiedAt: Timestamp | null; createdAt: Timestamp | null; updatedAt: Timestamp | null; position: NonnegativeInteger; }
 model ListSnapshot { items: StoredListItem[]; editVersion: Revision; }
 model SaveListInput { expectedVersion: Revision; items: ListEditItem[]; }
 model InventoryItemInput { name: string; stock: Quantity; category: string | null; }
@@ -55,7 +55,7 @@ model InventoryEditItem {
   @minLength(1)
   id: Id;
 }
-model StoredInventoryItem { ...InventoryEditItem; channelId: Id; position: NonnegativeInteger; }
+model StoredInventoryItem { ...InventoryEditItem; channelId: Id; createdAt: Timestamp | null; updatedAt: Timestamp | null; position: NonnegativeInteger; }
 model ApplyInventoryItem {
   ...InventoryItemInput;
   @doc("Omit for a new item; the server allocates UUIDv7. Otherwise identify an existing item.")

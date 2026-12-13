@@ -70,17 +70,19 @@ type RemindChannelSettings struct {
 	RemindNoticeThreadID, RemindNoticeMessageID, LinkedInventoryChannelID *string
 }
 type ListItem struct {
-	ID, ChannelID, Name string
-	Category, Until     *string
-	IsCompleted         bool
-	LastNotifiedAt      *time.Time
-	Position            int
+	ID, ChannelID, Name  string
+	Category, Until      *string
+	IsCompleted          bool
+	LastNotifiedAt       *time.Time
+	Position             int
+	CreatedAt, UpdatedAt *time.Time
 }
 type InventoryItem struct {
 	EntityID, ID, ChannelID, Name string
 	Stock                         Quantity
 	Category                      *string
 	Position                      int
+	CreatedAt, UpdatedAt          *time.Time
 }
 type InventoryConsumption struct {
 	EntityID, InventoryID string

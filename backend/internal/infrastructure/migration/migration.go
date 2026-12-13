@@ -14,7 +14,7 @@ import (
 	"strings"
 )
 
-const ExpectedSchemaVersion = 5
+const ExpectedSchemaVersion = 6
 
 type Migration struct {
 	Version       int

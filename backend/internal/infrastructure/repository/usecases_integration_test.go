@@ -153,6 +153,9 @@ func TestAtomicCompletionAndOptimisticRevision(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	if current.Items[0].UpdatedAt == nil || current.Items[1].UpdatedAt == nil {
+		t.Fatal("consumption must timestamp both stock changes")
+	}
 	if current.Items[0].Stock.String() != "9007199254740993.123456788" {
 		t.Fatal("decimal precision lost")
 	}
@@ -213,6 +216,9 @@ func TestListSnapshotConflictAndNotificationPreservation(t *testing.T) {
 	ack, e := s.AckNotification(ctx, plan.Notifications[0].NotificationToken)
 	if e != nil {
 		t.Fatal(e)
+	}
+	if ack.Item.UpdatedAt != nil {
+		t.Fatal("notification changed the content timestamp")
 	}
 	if ack.Item.LastNotifiedAt == nil {
 		t.Fatal("notification not recorded")

@@ -1,3 +1,4 @@
+import type { Schema } from '../../src/api/contracts';
 import { execFileSync } from 'node:child_process';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { ChannelType, type Client, type ButtonInteraction, type ChatInputCommandInteraction, type ModalSubmitInteraction } from 'discord.js';
@@ -43,6 +44,69 @@ function discord(channelId: string): { client: Client; channel: Record<string, u
 
 describe('Discord adapters → real Go API → PostgreSQL 18', () => {
   beforeAll(async () => { fixture('SELECT 1'); await coreClient().assertReady(); });
+  it('timestamps list content edits and preserves the dates through position changes', async () => {
+    fixture(`INSERT INTO list_channels(channel_id,list_title) VALUES('9301','list');
+      INSERT INTO list_items(channel_id,name,position,created_at) VALUES('9301','old',0,NULL)`);
+    const path = '/v1/lists/9301';
+    const client = coreClient();
+    type Item = Schema['StoredListItem'];
+    const [old] = await client.request<Item[]>('GET', path + '/items');
+    expect(old).toMatchObject({ createdAt: null, updatedAt: null });
+    let input: Schema['ListEditItem'] = { name: 'one', category: null, until: null, isCompleted: false };
+    const item = await asOperation('AddListCommand', () => client.request<Item>('POST', path + '/items', input));
+    expect(item).toMatchObject({ createdAt: expect.any(String), updatedAt: null });
+    await asOperation('EditListModalHandler', async () => {
+      let previous = 0;
+      for (const change of [{ name: 'two' }, { category: 'food' }, { until: '2027-01-01' }, { isCompleted: true }]) {
+        input = { ...input, ...change };
+        const edited = await client.request<Item>('PUT', path + '/items/' + item.id, input);
+        expect(edited.createdAt).toBe(item.createdAt);
+        expect(Date.parse(edited.updatedAt ?? '')).toBeGreaterThan(previous);
+        previous = Date.parse(edited.updatedAt ?? '');
+      }
+      const [other, saved] = await client.request<Item[]>('GET', path + '/items');
+      expect(Date.parse(saved.updatedAt ?? '')).toBe(previous);
+      const reordered = await client.request<Schema['ListSnapshot']>('POST', path + '/reorder', { ids: [item.id, old.id] });
+      expect(reordered.items).toMatchObject([{ ...saved, position: 0 }, { ...other, position: 1 }]);
+      await client.request('POST', path + '/save', { expectedVersion: reordered.editVersion, items: [{ name: 'old', category: null, until: null, isCompleted: false }, input] });
+      const deleted = await client.request<Schema['ListSnapshot']>('DELETE', path + '/items/' + old.id);
+      expect(deleted.items).toEqual([saved]);
+      const compacted = await client.request<Schema['ListSnapshot']>('POST', path + '/save', { expectedVersion: deleted.editVersion, items: [input] });
+      expect(compacted.items).toEqual([{ ...saved, position: 0 }]);
+    });
+  });
+  it('timestamps inventory content edits and accepts snapshots without dates', async () => {
+    fixture(`INSERT INTO inventory_channels(channel_id,list_title) VALUES('9302','stock');
+      INSERT INTO inventory_items(channel_id,id,name,stock,position,created_at) VALUES('9302','old','old',1,0,NULL)`);
+    const path = '/v1/inventories/9302';
+    const client = coreClient();
+    type Item = Schema['StoredInventoryItem'];
+    let input: Schema['InventoryItemInput'] = { name: 'one', category: null, stock: '1' };
+    const item = await asOperation('AddInventoryCommand', () => client.request<Item>('POST', path + '/items', input));
+    expect(item).toMatchObject({ createdAt: expect.any(String), updatedAt: null });
+    await asOperation('UpdateInventoryCommand', async () => {
+      let previous = 0;
+      for (const change of [{ name: 'two' }, { category: 'food' }, { stock: '2' }]) {
+        input = { ...input, ...change };
+        const edited = await client.request<Item>('PUT', path + '/items/' + item.id, input);
+        expect(edited.createdAt).toBe(item.createdAt);
+        expect(Date.parse(edited.updatedAt ?? '')).toBeGreaterThan(previous);
+        previous = Date.parse(edited.updatedAt ?? '');
+      }
+      const [old, saved] = await client.request<Item[]>('GET', path + '/items');
+      expect(old).toMatchObject({ createdAt: null, updatedAt: null });
+      expect(Date.parse(saved.updatedAt ?? '')).toBe(previous);
+      const reordered = await client.request<Item[]>('POST', path + '/reorder', { ids: [item.id, old.id] });
+      expect(reordered).toEqual([{ ...saved, position: 0 }, { ...old, position: 1 }]);
+      const expected = [{ id: item.id, ...input }, { id: 'old', name: 'old', category: null, stock: '1' }];
+      expect(await client.request('POST', path + '/apply', { expected, items: [...expected].reverse() })).toEqual([old, saved]);
+      const deleted = await asOperation('DeleteInventoryCommand', () => client.request('DELETE', path + '/items/old'));
+      expect(deleted).toEqual([saved]);
+      const remaining = [{ id: item.id, ...input }];
+      const compacted = await client.request('POST', path + '/apply', { expected: remaining, items: remaining });
+      expect(compacted).toEqual([{ ...saved, position: 0 }]);
+    });
+  });
   it('keeps added item details through the real modal, API and operation record, then deletes its reply', async () => {
     fixture('INSERT INTO list_channels(channel_id,list_title,default_category,operation_log_thread_id) VALUES(\'831\',\'買物\',\'食品\',\'832\'); INSERT INTO list_items(channel_id,id,name,position) VALUES(\'831\',\'01990000-0000-7000-8000-000000000831\',\'既存の品\',0)');
     const interaction = {

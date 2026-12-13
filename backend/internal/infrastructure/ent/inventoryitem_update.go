@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
@@ -124,6 +125,26 @@ func (_u *InventoryItemUpdate) AddPosition(v int) *InventoryItemUpdate {
 	return _u
 }
 
+// SetUpdatedAt sets the "updated_at" field.
+func (_u *InventoryItemUpdate) SetUpdatedAt(v time.Time) *InventoryItemUpdate {
+	_u.mutation.SetUpdatedAt(v)
+	return _u
+}
+
+// SetNillableUpdatedAt sets the "updated_at" field if the given value is not nil.
+func (_u *InventoryItemUpdate) SetNillableUpdatedAt(v *time.Time) *InventoryItemUpdate {
+	if v != nil {
+		_u.SetUpdatedAt(*v)
+	}
+	return _u
+}
+
+// ClearUpdatedAt clears the value of the "updated_at" field.
+func (_u *InventoryItemUpdate) ClearUpdatedAt() *InventoryItemUpdate {
+	_u.mutation.ClearUpdatedAt()
+	return _u
+}
+
 // Mutation returns the InventoryItemMutation object of the builder.
 func (_u *InventoryItemUpdate) Mutation() *InventoryItemMutation {
 	return _u.mutation
@@ -188,6 +209,15 @@ func (_u *InventoryItemUpdate) sqlSave(ctx context.Context) (_node int, err erro
 	}
 	if value, ok := _u.mutation.AddedPosition(); ok {
 		_spec.AddField(inventoryitem.FieldPosition, field.TypeInt, value)
+	}
+	if _u.mutation.CreatedAtCleared() {
+		_spec.ClearField(inventoryitem.FieldCreatedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.UpdatedAt(); ok {
+		_spec.SetField(inventoryitem.FieldUpdatedAt, field.TypeTime, value)
+	}
+	if _u.mutation.UpdatedAtCleared() {
+		_spec.ClearField(inventoryitem.FieldUpdatedAt, field.TypeTime)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -306,6 +336,26 @@ func (_u *InventoryItemUpdateOne) AddPosition(v int) *InventoryItemUpdateOne {
 	return _u
 }
 
+// SetUpdatedAt sets the "updated_at" field.
+func (_u *InventoryItemUpdateOne) SetUpdatedAt(v time.Time) *InventoryItemUpdateOne {
+	_u.mutation.SetUpdatedAt(v)
+	return _u
+}
+
+// SetNillableUpdatedAt sets the "updated_at" field if the given value is not nil.
+func (_u *InventoryItemUpdateOne) SetNillableUpdatedAt(v *time.Time) *InventoryItemUpdateOne {
+	if v != nil {
+		_u.SetUpdatedAt(*v)
+	}
+	return _u
+}
+
+// ClearUpdatedAt clears the value of the "updated_at" field.
+func (_u *InventoryItemUpdateOne) ClearUpdatedAt() *InventoryItemUpdateOne {
+	_u.mutation.ClearUpdatedAt()
+	return _u
+}
+
 // Mutation returns the InventoryItemMutation object of the builder.
 func (_u *InventoryItemUpdateOne) Mutation() *InventoryItemMutation {
 	return _u.mutation
@@ -400,6 +450,15 @@ func (_u *InventoryItemUpdateOne) sqlSave(ctx context.Context) (_node *Inventory
 	}
 	if value, ok := _u.mutation.AddedPosition(); ok {
 		_spec.AddField(inventoryitem.FieldPosition, field.TypeInt, value)
+	}
+	if _u.mutation.CreatedAtCleared() {
+		_spec.ClearField(inventoryitem.FieldCreatedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.UpdatedAt(); ok {
+		_spec.SetField(inventoryitem.FieldUpdatedAt, field.TypeTime, value)
+	}
+	if _u.mutation.UpdatedAtCleared() {
+		_spec.ClearField(inventoryitem.FieldUpdatedAt, field.TypeTime)
 	}
 	_node = &InventoryItem{config: _u.config}
 	_spec.Assign = _node.assignValues

@@ -17,13 +17,14 @@ import (
 	api "github.com/yone-k/yone-discord-bot/backend/internal/transport/http/generated"
 )
 
-func writeFailure(w http.ResponseWriter, err error, logger *slog.Logger) {
+func writeFailure(w http.ResponseWriter, err error, logger *slog.Logger, pattern string) {
 	status, response := http.StatusInternalServerError, api.ApiError{Code: api.ApiErrorCodeInternal}
 	var business *domain.Error
 	if errors.As(err, &business) {
 		switch business.Code {
 		case "invalid_input":
 			status = http.StatusUnprocessableEntity
+			response = businessProblem(err, pattern)
 		case "not_found":
 			status = http.StatusNotFound
 		case "conflict", "shortage", "referenced":
@@ -70,7 +71,7 @@ func writeFailure(w http.ResponseWriter, err error, logger *slog.Logger) {
 		}
 		logger.Error("Core API operation failed", attributes...)
 	}
-	writeJSON(w, status, response)
+	writeProblem(w, status, response)
 }
 
 func unavailable(err error) bool {

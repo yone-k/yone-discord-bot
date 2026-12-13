@@ -27,8 +27,10 @@ describe('Core HTTP boundary', () => {
     ['quantity', '数量は0以上の数値で入力してください。'],
     ['lastDoneAt', '前回完了日時を確認してください。'],
     ['nextDueAt', '次回期限を確認してください。']
-  ])('explains the invalid %s field in Japanese', (target, message) => {
-    expect(new CoreApiError('invalid_input', 422, false, { code: 'invalid_input', target }).message).toBe(message);
+  ])('explains the invalid %s field in Japanese', async (target, message) => {
+    const details = { type: 'about:blank', title: 'Unprocessable Entity', status: 422, code: 'invalid_input', target, detail: 'Invalid field.', errors: [{ in: 'body', pointer: '/stock', detail: 'Invalid field.' }] };
+    const client = new CoreClient('http://api:8080', 'synthetic', vi.fn().mockResolvedValue(new Response(JSON.stringify(details), { status: 422, headers: { 'Content-Type': 'application/problem+json' } })));
+    await expect(client.request('POST', '/v1/inventories/123/items')).rejects.toMatchObject({ message, details });
   });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
   it('uses the same normalized API configuration as Bot startup', async () => {

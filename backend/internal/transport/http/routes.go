@@ -23,9 +23,7 @@ func NewBusinessRoutes(service *application.Service, check func(context.Context)
 		handler.OutputEnabled, handler.OutputWorkerRunning = output[0].Enabled, output[0].Running
 	}
 	strict := api.NewStrictHandlerWithOptions(handler, nil, api.StrictHTTPServerOptions{
-		RequestErrorHandlerFunc: func(w http.ResponseWriter, _ *http.Request, _ error) {
-			writeJSON(w, http.StatusBadRequest, api.ApiError{Code: api.ApiErrorCodeInvalidInput})
-		},
+		RequestErrorHandlerFunc: bodyBindingProblem,
 		ResponseErrorHandlerFunc: func(w http.ResponseWriter, r *http.Request, err error) {
 			// Application handlers have returned, so their write transaction has
 			// already committed or rolled back. Never classify a transport error
@@ -37,14 +35,12 @@ func NewBusinessRoutes(service *application.Service, check func(context.Context)
 					}
 				}
 			}
-			writeFailure(w, err, logger.With("method", r.Method, "operation", r.Pattern))
+			writeFailure(w, err, logger.With("method", r.Method, "operation", r.Pattern), r.Pattern)
 		},
 	})
 	routes := api.HandlerWithOptions(strict, api.StdHTTPServerOptions{
-		BaseRouter: pathIDMux{http.NewServeMux()},
-		ErrorHandlerFunc: func(w http.ResponseWriter, _ *http.Request, _ error) {
-			writeJSON(w, http.StatusBadRequest, api.ApiError{Code: api.ApiErrorCodeInvalidInput})
-		},
+		BaseRouter:       pathIDMux{http.NewServeMux()},
+		ErrorHandlerFunc: bindingProblem,
 	})
 	validated, err := ValidateRoutes(routes, func(r *http.Request, channel string, response api.ApiError) {
 		// Validation runs before generated handlers and never mutates business

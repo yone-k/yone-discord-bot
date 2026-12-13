@@ -1,6 +1,7 @@
 package httptransport
 
 import (
+	"errors"
 	"github.com/oapi-codegen/nullable"
 	"github.com/yone-k/yone-discord-bot/backend/internal/application"
 	"github.com/yone-k/yone-discord-bot/backend/internal/domain"
@@ -15,6 +16,7 @@ func optionalInt(v *int32) application.Optional[int] {
 	return application.Some(int(*v))
 }
 func inputTaskPatch(v api.TaskPatch) (application.TaskPatch, error) {
+	var issues []error
 	p := application.TaskPatch{
 		Title: optionalValue(v.Title), Description: optionalNullable(v.Description),
 		IntervalDays: optionalInt(v.IntervalDays), TimeOfDay: optionalValue(v.TimeOfDay), RemindBeforeMinutes: optionalInt(v.RemindBeforeMinutes),
@@ -32,7 +34,7 @@ func inputTaskPatch(v api.TaskPatch) (application.TaskPatch, error) {
 		if str := fromNullable(v.LastDoneAt); str != nil {
 			t, e := parseTimestamp(*str)
 			if e != nil {
-				return p, domain.Fail("invalid_input", "lastDoneAt", "Invalid timestamp")
+				issues = append(issues, domain.Fail("invalid_input", "lastDoneAt", "Invalid timestamp"))
 			}
 			stamp = &t
 		}
@@ -41,11 +43,11 @@ func inputTaskPatch(v api.TaskPatch) (application.TaskPatch, error) {
 	if v.NextDueAt != nil {
 		t, e := parseTimestamp(*v.NextDueAt)
 		if e != nil {
-			return p, domain.Fail("invalid_input", "nextDueAt", "Invalid timestamp")
+			issues = append(issues, domain.Fail("invalid_input", "nextDueAt", "Invalid timestamp"))
 		}
 		p.NextDueAt = application.Some(t)
 	}
-	return p, nil
+	return p, errors.Join(issues...)
 }
 func inputConsumptions(values []api.InventoryConsumption) ([]domain.InventoryConsumption, error) {
 	out := make([]domain.InventoryConsumption, len(values))

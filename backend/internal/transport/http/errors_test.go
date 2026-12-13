@@ -20,7 +20,7 @@ func TestShortageErrorIncludesExactAmounts(t *testing.T) {
 	available, _ := domain.ParseQuantity("1")
 	err := &application.OperationError{Cause: domain.Fail("shortage", "inventory", "Insufficient inventory"), Shortages: []domain.Shortage{{InventoryID: "legacy/item", Name: "rice", Required: required, Available: available}}}
 	w := httptest.NewRecorder()
-	writeFailure(w, err, slog.New(slog.NewTextHandler(io.Discard, nil)))
+	writeFailure(w, err, slog.New(slog.NewTextHandler(io.Discard, nil)), "")
 	if w.Code != 409 || !strings.Contains(w.Body.String(), `"required":"1.0000000000000000001"`) {
 		t.Fatalf("status=%d body=%s", w.Code, w.Body.String())
 	}
@@ -44,7 +44,10 @@ func TestBusinessErrorsHaveStableSafeStatus(t *testing.T) {
 	} {
 		t.Run(tc.code, func(t *testing.T) {
 			w := httptest.NewRecorder()
-			writeFailure(w, tc.err, slog.New(slog.NewTextHandler(io.Discard, nil)))
+			writeFailure(w, tc.err, slog.New(slog.NewTextHandler(io.Discard, nil)), "")
+			if tc.status != 422 {
+				checkProblem(t, w, tc.status, nil)
+			}
 			if w.Code != tc.status || !strings.Contains(w.Body.String(), `"code":"`+tc.code+`"`) {
 				t.Fatalf("status=%d body=%s", w.Code, w.Body.String())
 			}
@@ -52,5 +55,17 @@ func TestBusinessErrorsHaveStableSafeStatus(t *testing.T) {
 				t.Fatal("internal details leaked")
 			}
 		})
+	}
+}
+
+func TestReferencedProblemPreservesTask(t *testing.T) {
+	err := &application.OperationError{Cause: domain.Fail("referenced", "item", "Referenced"), References: []domain.RemindTask{{ID: "task", ChannelID: "123", Title: "Example"}}}
+	w := httptest.NewRecorder()
+	writeFailure(w, err, slog.Default(), "")
+	checkProblem(t, w, 409, nil)
+	for _, member := range []string{`"references":[`, `"channelId":"123"`, `"id":"task"`, `"title":"Example"`, `"target":"item"`} {
+		if !strings.Contains(w.Body.String(), member) {
+			t.Fatal(w.Body.String())
+		}
 	}
 }

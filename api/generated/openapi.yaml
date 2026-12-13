@@ -40,43 +40,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}:
@@ -99,43 +99,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     put:
@@ -160,43 +160,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -227,43 +227,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -290,43 +290,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}/apply:
@@ -354,43 +354,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -424,43 +424,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -495,43 +495,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}/items:
@@ -556,43 +556,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     post:
@@ -617,43 +617,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -685,43 +685,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -755,43 +755,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     put:
@@ -821,43 +821,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -895,43 +895,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}/items/{id}/references:
@@ -961,43 +961,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}/linked-reminders:
@@ -1022,43 +1022,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}/related-tasks:
@@ -1083,43 +1083,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/inventories/{channelId}/reorder:
@@ -1147,43 +1147,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1215,43 +1215,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1277,43 +1277,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/lists/{channelId}:
@@ -1336,43 +1336,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     put:
@@ -1397,43 +1397,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1464,43 +1464,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1527,43 +1527,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/lists/{channelId}/items:
@@ -1588,43 +1588,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     post:
@@ -1649,43 +1649,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1722,43 +1722,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1794,43 +1794,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/lists/{channelId}/reorder:
@@ -1856,43 +1856,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1924,43 +1924,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -1989,43 +1989,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/nursery-menu-channel:
@@ -2043,43 +2043,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     put:
@@ -2096,43 +2096,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2171,43 +2171,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/nursery-menus/batch:
@@ -2227,43 +2227,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2293,43 +2293,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     put:
@@ -2351,43 +2351,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2411,43 +2411,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/outputs/card-view/{channelId}/{targetKind}/{targetId}:
@@ -2483,43 +2483,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2551,43 +2551,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/outputs/initialize/{channelId}:
@@ -2613,43 +2613,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2678,43 +2678,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/outputs/operation-log-events:
@@ -2735,43 +2735,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2803,43 +2803,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -2863,43 +2863,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/reminders:
@@ -2919,43 +2919,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/reminders/{channelId}:
@@ -2978,43 +2978,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     put:
@@ -3039,43 +3039,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3106,43 +3106,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3169,43 +3169,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/reminders/{channelId}/by-message:
@@ -3234,43 +3234,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/reminders/{channelId}/inventory-link:
@@ -3296,43 +3296,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3366,43 +3366,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3433,43 +3433,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     post:
@@ -3494,43 +3494,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3564,43 +3564,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
     patch:
@@ -3630,43 +3630,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3698,43 +3698,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
   /v1/reminders/{channelId}/tasks/{id}/complete:
@@ -3765,43 +3765,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3838,43 +3838,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3911,43 +3911,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -3984,43 +3984,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
       requestBody:
@@ -4054,43 +4054,43 @@ paths:
         '400':
           description: The server could not understand the request due to invalid syntax.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '401':
           description: Access is unauthorized.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '404':
           description: The server cannot find the requested resource.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '409':
           description: The request conflicts with the current state of the server.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '422':
           description: Client error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '500':
           description: Server error
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
         '503':
           description: Service unavailable.
           content:
-            application/json:
+            application/problem+json:
               schema:
                 $ref: '#/components/schemas/ApiError'
 security:
@@ -4128,8 +4128,27 @@ components:
     ApiError:
       type: object
       required:
+        - type
+        - title
+        - status
+        - detail
         - code
       properties:
+        type:
+          type: string
+          enum:
+            - about:blank
+        title:
+          type: string
+        status:
+          type: integer
+          format: int32
+        detail:
+          type: string
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/InputViolation'
         code:
           type: string
           enum:
@@ -4348,6 +4367,27 @@ components:
     Id:
       type: string
       description: Opaque legacy business ID or Discord ID; never assume globally unique or UUID.
+    InputViolation:
+      type: object
+      required:
+        - in
+        - detail
+      properties:
+        in:
+          type: string
+          enum:
+            - body
+            - path
+            - query
+            - header
+        pointer:
+          type: string
+          description: JSON Pointer for body violations. The empty string identifies the entire body.
+        name:
+          type: string
+          description: Parameter name for path, query and header violations.
+        detail:
+          type: string
     IntervalDays:
       type: integer
       format: int32

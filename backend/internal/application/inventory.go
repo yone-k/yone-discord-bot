@@ -127,7 +127,8 @@ func (s *Service) AppendInventoryItems(ctx context.Context, channel string, item
 	}
 	skipped := []string{}
 	_, err := s.mutateCatalog(ctx, channel, func(_ Repository, catalog *domain.InventoryCatalog) error {
-		for _, item := range items {
+		var issues domain.ItemErrors
+		for index, item := range items {
 			id, err := s.ids.NewID()
 			if err != nil {
 				return err
@@ -139,8 +140,15 @@ func (s *Service) AppendInventoryItems(ctx context.Context, channel string, item
 					skipped = append(skipped, item.Name)
 					continue
 				}
+				if failure != nil && failure.Code == domain.CodeInvalidInput {
+					issues.Add(index, failure)
+					continue
+				}
 				return err
 			}
+		}
+		if len(issues) > 0 {
+			return issues
 		}
 		return nil
 	})

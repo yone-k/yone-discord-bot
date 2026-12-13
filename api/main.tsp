@@ -160,13 +160,26 @@ model OutputStatus {
 }
 model RequestOptions { @header("X-Core-Timeout-Ms") @minValue(1) @maxValue(5000) timeoutMs?: int32; }
 model Health { ready: boolean; }
+model InputViolation {
+  `in`: "body" | "path" | "query" | "header";
+  @doc("JSON Pointer for body violations. The empty string identifies the entire body.")
+  pointer?: string;
+  @doc("Parameter name for path, query and header violations.")
+  name?: string;
+  detail: string;
+}
 model ApiError {
+  type: "about:blank";
+  title: string;
+  status: int32;
+  detail: string;
+  errors?: InputViolation[];
   code: "invalid_input" | "not_found" | "conflict" | "shortage" | "referenced" | "unauthorized" | "unavailable" | "internal";
   @doc("duplicate_name distinguishes a duplicate name from other invalid_input failures. Inventory-add callers can skip that item and continue; other failures must not be silently skipped.")
   reason?: "duplicate_name";
   target?: string; channelId?: Id; id?: Id; shortages?: Shortage[]; references?: StoredRemindTask[];
 }
-@error model Failure { @statusCode status: 400 | 401 | 404 | 409 | 422 | 500 | 503; @body body: ApiError; }
+@error model Failure { @statusCode status: 400 | 401 | 404 | 409 | 422 | 500 | 503; @header contentType: "application/problem+json"; @body body: ApiError; }
 model HealthUnavailable { @statusCode status: 503; @body body: Health; }
 @route("/health") @get @useAuth(NoAuth) op health(): Health | HealthUnavailable;
 

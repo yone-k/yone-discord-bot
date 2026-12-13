@@ -8,6 +8,20 @@ type Error struct {
 	Target, Message, Reason string
 }
 
+type ItemError struct {
+	Index int
+	Cause error
+}
+
+// Operation logs use only the first rejection, even when more items fail.
+type ItemErrors []ItemError
+
+func (items ItemErrors) Error() string { return items[0].Cause.Error() }
+func (items ItemErrors) Unwrap() error { return items[0].Cause }
+func (items *ItemErrors) Add(index int, cause error) {
+	*items = append(*items, ItemError{index, cause})
+}
+
 type Code string
 
 const (

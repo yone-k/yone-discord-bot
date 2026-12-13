@@ -313,12 +313,15 @@ func completionOverrides(t domain.RemindTask, c *domain.InventoryCatalog, inputs
 	for _, r := range t.InventoryItems {
 		refs[r.InventoryID] = true
 	}
-	for _, in := range inputs {
+	var issues domain.ItemErrors
+	for n, in := range inputs {
 		if strings.TrimSpace(in.Name) == "" {
-			return nil, domain.Fail(domain.CodeInvalidInput, "name", "Inventory name is required")
+			issues.Add(n, domain.Fail(domain.CodeInvalidInput, "name", "Inventory name is required"))
+			continue
 		}
 		if seen[in.Name] {
-			return nil, domain.DuplicateName(in.Name)
+			issues.Add(n, domain.DuplicateName(in.Name))
+			continue
 		}
 		seen[in.Name] = true
 		id := ""
@@ -331,11 +334,15 @@ func completionOverrides(t domain.RemindTask, c *domain.InventoryCatalog, inputs
 			}
 		}
 		if !refs[id] {
-			return nil, domain.Fail(domain.CodeInvalidInput, in.Name, "Unexpected consumption name")
+			issues.Add(n, domain.Fail(domain.CodeInvalidInput, in.Name, "Unexpected consumption name"))
+			continue
 		}
 		if in.Consume != nil {
 			out = append(out, domain.InventoryConsumption{InventoryID: id, Consume: *in.Consume})
 		}
+	}
+	if len(issues) > 0 {
+		return nil, issues
 	}
 	return out, nil
 }

@@ -49,7 +49,7 @@ docker run -d --name "$discord" --network "$network" --network-alias discord.com
 discord_created=1
 docker run -d --name "$database" --network "$network" --platform linux/arm64 \
   -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=synthetic-test-only -e POSTGRES_DB=discord_bot_smoke \
-  postgres:18.6@sha256:6fd9e18b6fedda0a34e4d53ad6fdbd4289a217300af573c31ec7084e6d9cf329 >/dev/null
+  postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 >/dev/null
 database_created=1
 wait_database() {
   local attempt

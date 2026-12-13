@@ -151,6 +151,26 @@ func (_u *ListItemUpdate) AddPosition(v int) *ListItemUpdate {
 	return _u
 }
 
+// SetUpdatedAt sets the "updated_at" field.
+func (_u *ListItemUpdate) SetUpdatedAt(v time.Time) *ListItemUpdate {
+	_u.mutation.SetUpdatedAt(v)
+	return _u
+}
+
+// SetNillableUpdatedAt sets the "updated_at" field if the given value is not nil.
+func (_u *ListItemUpdate) SetNillableUpdatedAt(v *time.Time) *ListItemUpdate {
+	if v != nil {
+		_u.SetUpdatedAt(*v)
+	}
+	return _u
+}
+
+// ClearUpdatedAt clears the value of the "updated_at" field.
+func (_u *ListItemUpdate) ClearUpdatedAt() *ListItemUpdate {
+	_u.mutation.ClearUpdatedAt()
+	return _u
+}
+
 // Mutation returns the ListItemMutation object of the builder.
 func (_u *ListItemUpdate) Mutation() *ListItemMutation {
 	return _u.mutation
@@ -224,6 +244,15 @@ func (_u *ListItemUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 	}
 	if value, ok := _u.mutation.AddedPosition(); ok {
 		_spec.AddField(listitem.FieldPosition, field.TypeInt, value)
+	}
+	if _u.mutation.CreatedAtCleared() {
+		_spec.ClearField(listitem.FieldCreatedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.UpdatedAt(); ok {
+		_spec.SetField(listitem.FieldUpdatedAt, field.TypeTime, value)
+	}
+	if _u.mutation.UpdatedAtCleared() {
+		_spec.ClearField(listitem.FieldUpdatedAt, field.TypeTime)
 	}
 	if _node, err = sqlgraph.UpdateNodes(ctx, _u.driver, _spec); err != nil {
 		if _, ok := err.(*sqlgraph.NotFoundError); ok {
@@ -368,6 +397,26 @@ func (_u *ListItemUpdateOne) AddPosition(v int) *ListItemUpdateOne {
 	return _u
 }
 
+// SetUpdatedAt sets the "updated_at" field.
+func (_u *ListItemUpdateOne) SetUpdatedAt(v time.Time) *ListItemUpdateOne {
+	_u.mutation.SetUpdatedAt(v)
+	return _u
+}
+
+// SetNillableUpdatedAt sets the "updated_at" field if the given value is not nil.
+func (_u *ListItemUpdateOne) SetNillableUpdatedAt(v *time.Time) *ListItemUpdateOne {
+	if v != nil {
+		_u.SetUpdatedAt(*v)
+	}
+	return _u
+}
+
+// ClearUpdatedAt clears the value of the "updated_at" field.
+func (_u *ListItemUpdateOne) ClearUpdatedAt() *ListItemUpdateOne {
+	_u.mutation.ClearUpdatedAt()
+	return _u
+}
+
 // Mutation returns the ListItemMutation object of the builder.
 func (_u *ListItemUpdateOne) Mutation() *ListItemMutation {
 	return _u.mutation
@@ -471,6 +520,15 @@ func (_u *ListItemUpdateOne) sqlSave(ctx context.Context) (_node *ListItem, err 
 	}
 	if value, ok := _u.mutation.AddedPosition(); ok {
 		_spec.AddField(listitem.FieldPosition, field.TypeInt, value)
+	}
+	if _u.mutation.CreatedAtCleared() {
+		_spec.ClearField(listitem.FieldCreatedAt, field.TypeTime)
+	}
+	if value, ok := _u.mutation.UpdatedAt(); ok {
+		_spec.SetField(listitem.FieldUpdatedAt, field.TypeTime, value)
+	}
+	if _u.mutation.UpdatedAtCleared() {
+		_spec.ClearField(listitem.FieldUpdatedAt, field.TypeTime)
 	}
 	_node = &ListItem{config: _u.config}
 	_spec.Assign = _node.assignValues

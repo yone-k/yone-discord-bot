@@ -8,7 +8,7 @@ it('preserves all channel and entity fields in generated TypeScript types', () =
   } satisfies components['schemas']['ListChannel'];
   const inventory = {
     channelId: 'channel', id: 'legacy', name: 'item', stock: '0.1234567890123456789',
-    category: null, position: 0
+    category: null, position: 0, createdAt: null, updatedAt: null
   } satisfies components['schemas']['StoredInventoryItem'];
   expect(JSON.parse(JSON.stringify(channel)).editVersion).toBe('9007199254740993');
   expect(JSON.parse(JSON.stringify(inventory)).stock).toBe('0.1234567890123456789');

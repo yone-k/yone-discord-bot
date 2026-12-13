@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/yone-k/yone-discord-bot/backend/internal/domain"
@@ -63,7 +64,7 @@ func (r *repository) GetCatalog(ctx context.Context, id string, lock bool) (*dom
 		if e != nil {
 			return nil, e
 		}
-		out.Items = append(out.Items, domain.InventoryItem{EntityID: v.ID.String(), ID: v.LegacyID, ChannelID: v.ChannelID, Name: v.Name, Stock: q, Category: v.Category, Position: v.Position})
+		out.Items = append(out.Items, domain.InventoryItem{EntityID: v.ID.String(), ID: v.LegacyID, ChannelID: v.ChannelID, Name: v.Name, Stock: q, Category: v.Category, CreatedAt: utcPtr(v.CreatedAt), UpdatedAt: utcPtr(v.UpdatedAt), Position: v.Position})
 	}
 	return out, nil
 }
@@ -113,13 +114,16 @@ func (r *repository) PutCatalog(ctx context.Context, v *domain.InventoryCatalog)
 			}
 		}
 	}
-	for _, i := range v.Items {
+	now := time.Now().UTC().Truncate(time.Millisecond)
+	for n := range v.Items {
+		i := &v.Items[n]
 		uid, e := uuid.Parse(i.EntityID)
 		if e != nil {
 			return e
 		}
 		if old[i.ID] == nil {
-			_, e = r.client.InventoryItem.Create().SetID(uid).SetLegacyID(i.ID).SetChannelID(c.ChannelID).SetName(i.Name).SetStock(i.Stock.String()).SetNillableCategory(i.Category).SetPosition(i.Position).Save(ctx)
+			i.CreatedAt, i.UpdatedAt = &now, nil
+			_, e = r.client.InventoryItem.Create().SetID(uid).SetLegacyID(i.ID).SetChannelID(c.ChannelID).SetName(i.Name).SetStock(i.Stock.String()).SetNillableCategory(i.Category).SetCreatedAt(now).SetPosition(i.Position).Save(ctx)
 		} else {
 			prior := old[i.ID]
 			stock, err := domain.ParseQuantity(prior.Stock)
@@ -127,10 +131,16 @@ func (r *repository) PutCatalog(ctx context.Context, v *domain.InventoryCatalog)
 				return err
 			}
 			stockChanged := stock.Compare(i.Stock) != 0
-			if prior.ID == uid && prior.Name == i.Name && !stockChanged && equalOptional(prior.Category, i.Category) && prior.Position == i.Position {
+			i.CreatedAt, i.UpdatedAt = utcPtr(prior.CreatedAt), utcPtr(prior.UpdatedAt)
+			changed := prior.Name != i.Name || stockChanged || !equalOptional(prior.Category, i.Category)
+			if prior.ID == uid && !changed && prior.Position == i.Position {
 				continue
 			}
 			update := r.client.InventoryItem.UpdateOneID(uid).SetName(i.Name).SetPosition(i.Position)
+			if changed {
+				update.SetUpdatedAt(now)
+				i.UpdatedAt = &now
+			}
 			if stockChanged {
 				update.SetStock(i.Stock.String())
 			}

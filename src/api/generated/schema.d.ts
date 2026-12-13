@@ -1043,6 +1043,8 @@ export interface components {
             /** @description Existing opaque ID. */
             id: components["schemas"]["Id"];
             channelId: components["schemas"]["Id"];
+            createdAt: (string & components["schemas"]["Timestamp"]) | null;
+            updatedAt: (string & components["schemas"]["Timestamp"]) | null;
             position: components["schemas"]["NonnegativeInteger"];
         };
         StoredListItem: {
@@ -1053,6 +1055,8 @@ export interface components {
             id: components["schemas"]["Id"];
             channelId: components["schemas"]["Id"];
             lastNotifiedAt: (string & components["schemas"]["Timestamp"]) | null;
+            createdAt: (string & components["schemas"]["Timestamp"]) | null;
+            updatedAt: (string & components["schemas"]["Timestamp"]) | null;
             position: components["schemas"]["NonnegativeInteger"];
         };
         StoredRemindTask: {

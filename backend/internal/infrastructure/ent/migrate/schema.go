@@ -67,6 +67,8 @@ var (
 		{Name: "stock", Type: field.TypeString, SchemaType: map[string]string{"postgres": "numeric"}},
 		{Name: "category", Type: field.TypeString, Nullable: true},
 		{Name: "position", Type: field.TypeInt},
+		{Name: "created_at", Type: field.TypeTime, Nullable: true, SchemaType: map[string]string{"postgres": "timestamptz(3)"}},
+		{Name: "updated_at", Type: field.TypeTime, Nullable: true, SchemaType: map[string]string{"postgres": "timestamptz(3)"}},
 	}
 	// InventoryItemsTable holds the schema information for the "inventory_items" table.
 	InventoryItemsTable = &schema.Table{
@@ -99,6 +101,8 @@ var (
 		{Name: "is_completed", Type: field.TypeBool, Default: false},
 		{Name: "last_notified_at", Type: field.TypeTime, Nullable: true, SchemaType: map[string]string{"postgres": "timestamptz(3)"}},
 		{Name: "position", Type: field.TypeInt},
+		{Name: "created_at", Type: field.TypeTime, Nullable: true, SchemaType: map[string]string{"postgres": "timestamptz(3)"}},
+		{Name: "updated_at", Type: field.TypeTime, Nullable: true, SchemaType: map[string]string{"postgres": "timestamptz(3)"}},
 	}
 	// ListItemsTable holds the schema information for the "list_items" table.
 	ListItemsTable = &schema.Table{

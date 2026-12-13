@@ -1,9 +1,9 @@
 import type { InventoryItem } from '../models/InventoryItem';
-import type { InventoryRepository as InventoryPort, StoredInventoryItem, OperationResult } from '../api/contracts';
+import type { InventoryRepository as InventoryPort, StoredInventoryItem, Schema, OperationResult } from '../api/contracts';
 import { ApiInventoryRepository } from '../api/Repositories';
 
 const fromStored = (item: StoredInventoryItem): InventoryItem => ({ id: item.id, name: item.name, stock: item.stock, category: item.category ?? '' });
-const toStored = (item: InventoryItem): Omit<StoredInventoryItem, 'channelId' | 'position'> => ({ ...item, category: item.category || null });
+const toEditItem = (item: InventoryItem): Schema['InventoryEditItem'] => ({ id: item.id, name: item.name, stock: item.stock, category: item.category || null });
 
 export class InventoryRepository {
   constructor(private readonly repository: InventoryPort = new ApiInventoryRepository()) {}
@@ -13,7 +13,7 @@ export class InventoryRepository {
   }
   async resolveByName(channelId: string, name: string): Promise<InventoryItem> { return fromStored(await this.repository.resolveByName(channelId, name)); }
   async apply(channelId: string, expected: InventoryItem[], items: InventoryItem[]): Promise<void> {
-    await this.repository.apply(channelId, expected.map(toStored), items.map(toStored));
+    await this.repository.apply(channelId, expected.map(toEditItem), items.map(toEditItem));
   }
   async fetchAll(channelId: string): Promise<InventoryItem[]> { return (await this.repository.fetchAll(channelId)).map(fromStored); }
   async findById(channelId: string, id: string): Promise<InventoryItem | null> {
@@ -26,10 +26,10 @@ export class InventoryRepository {
     await this.repository.append(channelId, { name: item.name, stock: item.stock, category: item.category || null }); return { success: true };
   }
   async update(channelId: string, item: InventoryItem): Promise<OperationResult> {
-    await this.repository.update(channelId, toStored(item)); return { success: true };
+    await this.repository.update(channelId, toEditItem(item)); return { success: true };
   }
   async bulkUpdate(channelId: string, items: InventoryItem[]): Promise<OperationResult> {
-    await this.repository.bulkUpdate(channelId, items.map(toStored)); return { success: true };
+    await this.repository.bulkUpdate(channelId, items.map(toEditItem)); return { success: true };
   }
   async delete(channelId: string, id: string): Promise<OperationResult> {
     await this.repository.delete(channelId, id); return { success: true };

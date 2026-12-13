@@ -50,7 +50,11 @@ func snapshot(t *testing.T, db *sql.DB) map[string]string {
 	out := map[string]string{}
 	for _, table := range []string{"list_channels", "inventory_channels", "remind_channels", "list_items", "inventory_items", "remind_tasks", "remind_task_inventory_items", "data_imports"} {
 		var v string
-		if err := db.QueryRowContext(t.Context(), "SELECT coalesce(jsonb_agg(value ORDER BY value::text),'[]'::jsonb)::text FROM (SELECT to_jsonb(t)-'entity_id' AS value FROM "+table+" t) s").Scan(&v); err != nil {
+		legacy := "to_jsonb(t)-'entity_id'"
+		if table == "list_items" || table == "inventory_items" {
+			legacy += "-'created_at'-'updated_at'"
+		}
+		if err := db.QueryRowContext(t.Context(), "SELECT coalesce(jsonb_agg(value ORDER BY value::text),'[]'::jsonb)::text FROM (SELECT "+legacy+" AS value FROM "+table+" t) s").Scan(&v); err != nil {
 			t.Fatal(err)
 		}
 		out[table] = v
@@ -418,5 +422,24 @@ func TestReadinessDetectsSchemaMismatchAndEveryConnectionUsesUTC(t *testing.T) {
 	}
 	if err := r.AssertReady(t.Context(), db); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestItemTimestampsFromLegacyIDs(t *testing.T) {
+	db := dbtest.Open(t)
+	dbtest.Reset(t, db)
+	seedV1(t, db)
+	const v7 = "01890f3e-7c41-7000-8000-000000000001"
+	mustExec(t, db, "INSERT INTO list_items(id,channel_id,name,position) VALUES($1,'100','v7',2)", v7)
+	mustExec(t, db, "INSERT INTO inventory_items(channel_id,id,name,stock,position) VALUES('200',$1,'v7',1,1),('200','1fa6d604-e83f-4af4-a89d-6728bc5c6f2a','v4',1,2)", v7)
+	if err := (Runner{directory}).Apply(t.Context(), db, ""); err != nil {
+		t.Fatal(err)
+	}
+	for _, table := range []string{"list_items", "inventory_items"} {
+		var valid bool
+		err := db.QueryRow("SELECT bool_and(updated_at IS NULL AND created_at IS NOT DISTINCT FROM CASE WHEN id::text=$1 THEN timestamptz '2023-07-01 02:18:20.609+00' END) FROM "+table, v7).Scan(&valid)
+		if err != nil || !valid {
+			t.Fatal(table, valid, err)
+		}
 	}
 }

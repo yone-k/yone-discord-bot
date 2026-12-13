@@ -104,7 +104,7 @@ else: raise SystemExit('Unexpected transfer')
     const dump = readFileSync(join(directory, 'drive', `${manifest.generation}.dump`));
     expect(dump.subarray(0, 5).toString()).toBe('PGDMP');
     expect(createHash('sha256').update(dump).digest('hex')).toBe(manifest.sha256);
-    expect(manifest.schema_version).toBe(5);
+    expect(manifest.schema_version).toBe(6);
     expect(manifest.bot_image).toBe(image);
     expect(readFileSync(join(directory, 'storage/backups', `${manifest.generation}.dump`))).toEqual(dump);
     const restoreOutput = run('pi-restore.sh', [manifests[0], target]);

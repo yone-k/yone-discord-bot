@@ -20,11 +20,15 @@ func CheckRevision(actual, expected int64) error {
 }
 func ValidateConsumption(items []InventoryConsumption) error {
 	seen := map[string]bool{}
-	for _, i := range items {
+	var issues ItemErrors
+	for n, i := range items {
 		if strings.TrimSpace(i.InventoryID) == "" || seen[i.InventoryID] {
-			return Fail(CodeInvalidInput, i.InventoryID, "Empty or duplicate inventory reference")
+			issues.Add(n, Fail(CodeInvalidInput, i.InventoryID, "Empty or duplicate inventory reference"))
 		}
 		seen[i.InventoryID] = true
+	}
+	if len(issues) > 0 {
+		return issues
 	}
 	return nil
 }

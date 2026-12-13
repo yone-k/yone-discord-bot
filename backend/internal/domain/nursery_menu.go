@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"errors"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -25,26 +26,30 @@ type NurseryMenu struct {
 // NewNurseryMenu validates the business fields of a draft; ID and timestamps
 // are left to the caller.
 func NewNurseryMenu(draft NurseryMenu) (NurseryMenu, error) {
+	var issues []error
 	if err := ValidateDate(draft.Date); err != nil {
-		return NurseryMenu{}, Fail(CodeInvalidInput, "date", "Invalid calendar date")
+		issues = append(issues, Fail(CodeInvalidInput, "date", "Invalid calendar date"))
 	}
 	menu := NurseryMenu{Date: draft.Date, Lunch: strings.TrimSpace(draft.Lunch), Snack: strings.TrimSpace(draft.Snack),
 		LunchIngredients: strings.TrimSpace(draft.LunchIngredients), SnackIngredients: strings.TrimSpace(draft.SnackIngredients)}
 	if menu.Lunch == "" && menu.Snack == "" {
-		return NurseryMenu{}, Fail(CodeInvalidInput, "menu", "Lunch or snack is required")
+		issues = append(issues, Fail(CodeInvalidInput, "menu", "Lunch or snack is required"))
 	}
 	for _, field := range []struct {
 		target, dish, ingredients string
 	}{{"lunch", menu.Lunch, menu.LunchIngredients}, {"snack", menu.Snack, menu.SnackIngredients}} {
 		if utf8.RuneCountInString(field.dish) > nurseryMenuEntryLimit {
-			return NurseryMenu{}, Fail(CodeInvalidInput, field.target, "Dish is too long")
+			issues = append(issues, Fail(CodeInvalidInput, field.target, "Dish is too long"))
 		}
 		if utf8.RuneCountInString(field.ingredients) > nurseryMenuIngredientLimit {
-			return NurseryMenu{}, Fail(CodeInvalidInput, field.target+"Ingredients", "Ingredients are too long")
+			issues = append(issues, Fail(CodeInvalidInput, field.target+"Ingredients", "Ingredients are too long"))
 		}
 		if field.dish == "" && field.ingredients != "" {
-			return NurseryMenu{}, Fail(CodeInvalidInput, field.target+"Ingredients", "Ingredients require a dish")
+			issues = append(issues, Fail(CodeInvalidInput, field.target+"Ingredients", "Ingredients require a dish"))
 		}
+	}
+	if len(issues) > 0 {
+		return NurseryMenu{}, errors.Join(issues...)
 	}
 	return menu, nil
 }

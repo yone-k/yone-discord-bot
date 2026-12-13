@@ -22,6 +22,7 @@ func TestAuthorizationPrecedesBusinessAccess(t *testing.T) {
 			r.Header.Set("Authorization", header)
 			w := httptest.NewRecorder()
 			h.ServeHTTP(w, r)
+			checkProblem(t, w, 401, nil)
 			if w.Code != 401 || calls != 0 {
 				t.Fatalf("status=%d, business calls=%d", w.Code, calls)
 			}
@@ -51,7 +52,7 @@ func TestHealthReflectsDatabaseOnEveryRequest(t *testing.T) {
 		if !state {
 			want = 503
 		}
-		if w.Code != want {
+		if w.Code != want || !strings.HasPrefix(w.Header().Get("Content-Type"), "application/json") {
 			t.Fatalf("state=%v: status=%d", state, w.Code)
 		}
 		if strings.Contains(w.Body.String(), "private") || strings.Contains(w.Body.String(), "secret") {
@@ -102,6 +103,7 @@ func TestInvalidDeadlineNeverInvokesBusinessHandler(t *testing.T) {
 		r.Header.Set("X-Core-Timeout-Ms", budget)
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, r)
+		checkProblem(t, w, 400, map[string]string{"header:X-Core-Timeout-Ms": "integer"})
 		if w.Code != 400 {
 			t.Fatalf("budget %s: status=%d", budget, w.Code)
 		}

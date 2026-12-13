@@ -12,16 +12,24 @@ import (
 func withOutputActorHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		actors, kinds, interactions := r.Header.Values("X-Actor-Id"), r.Header.Values("X-Operation-Kind"), r.Header.Values("X-Interaction-Id")
-		if len(actors) == 0 && len(kinds) == 0 && len(interactions) == 0 {
-			if requiresOutputActor(r) {
-				writeJSON(w, http.StatusBadRequest, api.ApiError{Code: api.ApiErrorCodeInvalidInput})
-				return
-			}
+		if len(actors) == 0 && len(kinds) == 0 && len(interactions) == 0 && !requiresOutputActor(r) {
 			next.ServeHTTP(w, r)
 			return
 		}
-		if len(actors) != 1 || len(kinds) != 1 || len(interactions) > 1 {
-			writeJSON(w, http.StatusBadRequest, api.ApiError{Code: api.ApiErrorCodeInvalidInput})
+		var issues []api.InputViolation
+		for _, name := range []string{"X-Actor-Id", "X-Operation-Kind", "X-Interaction-Id"} {
+			values := r.Header.Values(name)
+			switch {
+			case len(values) == 0 && name != "X-Interaction-Id":
+				issues = append(issues, violation("header", name, "This header is required."))
+			case len(values) > 1:
+				issues = append(issues, violation("header", name, "Supply this header only once."))
+			case len(values) == 1 && name != "X-Operation-Kind" && !outputActorIDPattern.MatchString(values[0]):
+				issues = append(issues, violation("header", name, "Expected decimal digits only."))
+			}
+		}
+		if len(issues) > 0 {
+			writeProblem(w, 400, invalidInput(issues...))
 			return
 		}
 		var interaction *string
@@ -30,7 +38,7 @@ func withOutputActorHeaders(next http.Handler) http.Handler {
 		}
 		ctx, err := outputActorContext(r.Context(), actors[0], api.OutputOperationKind(kinds[0]), interaction)
 		if err != nil {
-			writeJSON(w, http.StatusBadRequest, api.ApiError{Code: api.ApiErrorCodeInvalidInput})
+			writeProblem(w, 400, invalidInput(violation("header", "X-Operation-Kind", "Select an allowed operation kind.")))
 			return
 		}
 		if isAuxiliaryOutputCall(r, kinds[0]) {

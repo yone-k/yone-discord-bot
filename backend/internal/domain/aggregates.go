@@ -21,19 +21,22 @@ func ValidateReorder(current, ids []string) error {
 }
 func ValidateListItems(items []ListItem) error {
 	names := map[string]bool{}
-	for _, i := range items {
+	var issues ItemErrors
+	for n, i := range items {
 		if strings.TrimSpace(i.Name) == "" {
-			return Fail(CodeInvalidInput, i.Name, "Empty name")
-		}
-		if names[i.Name] {
-			return DuplicateName(i.Name)
+			issues.Add(n, Fail(CodeInvalidInput, i.Name, "Empty name"))
+		} else if names[i.Name] {
+			issues.Add(n, DuplicateName(i.Name))
 		}
 		names[i.Name] = true
 		if i.Until != nil {
 			if e := ValidateDate(*i.Until); e != nil {
-				return e
+				issues.Add(n, e)
 			}
 		}
+	}
+	if len(issues) > 0 {
+		return issues
 	}
 	return nil
 }
@@ -186,15 +189,21 @@ func (l *List) UpdateSettings(settings ListChannel) error {
 }
 func ValidateInventoryItems(items []InventoryItem) error {
 	ids, names := map[string]bool{}, map[string]bool{}
-	for _, i := range items {
-		if strings.TrimSpace(i.ID) == "" || strings.TrimSpace(i.Name) == "" || ids[i.ID] {
-			return Fail(CodeInvalidInput, i.ID, "Empty inventory ID/name or duplicate ID")
+	var issues ItemErrors
+	for n, i := range items {
+		if strings.TrimSpace(i.ID) == "" || ids[i.ID] {
+			issues.Add(n, Fail(CodeInvalidInput, i.ID, "Empty or duplicate inventory ID"))
 		}
-		if names[i.Name] {
-			return DuplicateName(i.Name)
+		if strings.TrimSpace(i.Name) == "" {
+			issues.Add(n, Fail(CodeInvalidInput, i.ID, "Inventory name cannot be blank"))
+		} else if names[i.Name] {
+			issues.Add(n, DuplicateName(i.Name))
 		}
 		ids[i.ID] = true
 		names[i.Name] = true
+	}
+	if len(issues) > 0 {
+		return issues
 	}
 	return nil
 }
@@ -256,12 +265,12 @@ func (c *InventoryCatalog) Append(item InventoryItem) error {
 }
 func (c *InventoryCatalog) Update(items []InventoryItem) error {
 	result := append([]InventoryItem(nil), c.Items...)
-	seen := map[string]bool{}
-	for _, i := range items {
-		if seen[i.ID] {
-			return Fail(CodeInvalidInput, i.ID, "Duplicate update")
+	inputIndex := map[string]int{}
+	for index, i := range items {
+		if _, seen := inputIndex[i.ID]; seen {
+			return ItemErrors{{index, Fail(CodeInvalidInput, i.ID, "Duplicate update")}}
 		}
-		seen[i.ID] = true
+		inputIndex[i.ID] = index
 		found := false
 		for n, old := range result {
 			if old.ID == i.ID {
@@ -278,6 +287,21 @@ func (c *InventoryCatalog) Update(items []InventoryItem) error {
 		}
 	}
 	if e := ValidateInventoryItems(result); e != nil {
+		if issues, ok := e.(ItemErrors); ok {
+			for n, issue := range issues {
+				entry := result[issue.Index]
+				index, updated := inputIndex[entry.ID]
+				if !updated {
+					for j, change := range items {
+						if change.Name == entry.Name {
+							index = j
+							break
+						}
+					}
+				}
+				issues[n].Index = index
+			}
+		}
 		return e
 	}
 	c.Items = result

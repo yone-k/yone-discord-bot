@@ -44,6 +44,19 @@ const (
 	ApiErrorReasonDuplicateName ApiErrorReason = "duplicate_name"
 )
 
+// Defines values for ApiErrorType.
+const (
+	ApiErrorTypeAboutBlank ApiErrorType = "about:blank"
+)
+
+// Defines values for InputViolationIn.
+const (
+	InputViolationInBody   InputViolationIn = "body"
+	InputViolationInHeader InputViolationIn = "header"
+	InputViolationInPath   InputViolationIn = "path"
+	InputViolationInQuery  InputViolationIn = "query"
+)
+
 // Defines values for OutputCardMode.
 const (
 	OutputCardModeDeleteSelection OutputCardMode = "delete_selection"
@@ -146,8 +159,10 @@ const (
 // ApiError defines model for ApiError.
 type ApiError struct {
 	// ChannelId Opaque legacy business ID or Discord ID; never assume globally unique or UUID.
-	ChannelId *Id          `json:"channelId,omitempty"`
-	Code      ApiErrorCode `json:"code"`
+	ChannelId *Id               `json:"channelId,omitempty"`
+	Code      ApiErrorCode      `json:"code"`
+	Detail    string            `json:"detail"`
+	Errors    *[]InputViolation `json:"errors,omitempty"`
 
 	// Id Opaque legacy business ID or Discord ID; never assume globally unique or UUID.
 	Id *Id `json:"id,omitempty"`
@@ -156,7 +171,10 @@ type ApiError struct {
 	Reason     *ApiErrorReason     `json:"reason,omitempty"`
 	References *[]StoredRemindTask `json:"references,omitempty"`
 	Shortages  *[]Shortage         `json:"shortages,omitempty"`
+	Status     int32               `json:"status"`
 	Target     *string             `json:"target,omitempty"`
+	Title      string              `json:"title"`
+	Type       ApiErrorType        `json:"type"`
 }
 
 // ApiErrorCode defines model for ApiError.Code.
@@ -164,6 +182,9 @@ type ApiErrorCode string
 
 // ApiErrorReason duplicate_name distinguishes a duplicate name from other invalid_input failures. Inventory-add callers can skip that item and continue; other failures must not be silently skipped.
 type ApiErrorReason string
+
+// ApiErrorType defines model for ApiError.Type.
+type ApiErrorType string
 
 // AppendInventoryItemsInput defines model for AppendInventoryItemsInput.
 type AppendInventoryItemsInput struct {
@@ -253,6 +274,21 @@ type Health struct {
 
 // Id Opaque legacy business ID or Discord ID; never assume globally unique or UUID.
 type Id = string
+
+// InputViolation defines model for InputViolation.
+type InputViolation struct {
+	Detail string           `json:"detail"`
+	In     InputViolationIn `json:"in"`
+
+	// Name Parameter name for path, query and header violations.
+	Name *string `json:"name,omitempty"`
+
+	// Pointer JSON Pointer for body violations. The empty string identifies the entire body.
+	Pointer *string `json:"pointer,omitempty"`
+}
+
+// InputViolationIn defines model for InputViolation.In.
+type InputViolationIn string
 
 // IntervalDays defines model for IntervalDays.
 type IntervalDays = int32
@@ -7626,64 +7662,64 @@ func (response ListInventoryChannels200JSONResponse) VisitListInventoryChannelsR
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels400JSONResponse ApiError
+type ListInventoryChannels400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels400JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels400ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels401JSONResponse ApiError
+type ListInventoryChannels401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels401JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels401ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels404JSONResponse ApiError
+type ListInventoryChannels404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels404JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels404ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels409JSONResponse ApiError
+type ListInventoryChannels409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels409JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels409ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels422JSONResponse ApiError
+type ListInventoryChannels422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels422JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels422ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels500JSONResponse ApiError
+type ListInventoryChannels500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels500JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels500ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListInventoryChannels503JSONResponse ApiError
+type ListInventoryChannels503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListInventoryChannels503JSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListInventoryChannels503ApplicationProblemPlusJSONResponse) VisitListInventoryChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -7706,64 +7742,64 @@ func (response DeleteInventoryChannel204Response) VisitDeleteInventoryChannelRes
 	return nil
 }
 
-type DeleteInventoryChannel400JSONResponse ApiError
+type DeleteInventoryChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel400JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel400ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryChannel401JSONResponse ApiError
+type DeleteInventoryChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel401JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel401ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryChannel404JSONResponse ApiError
+type DeleteInventoryChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel404JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel404ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryChannel409JSONResponse ApiError
+type DeleteInventoryChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel409JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel409ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryChannel422JSONResponse ApiError
+type DeleteInventoryChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel422JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel422ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryChannel500JSONResponse ApiError
+type DeleteInventoryChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel500JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel500ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryChannel503JSONResponse ApiError
+type DeleteInventoryChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryChannel503JSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryChannel503ApplicationProblemPlusJSONResponse) VisitDeleteInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -7787,64 +7823,64 @@ func (response GetInventoryChannel200JSONResponse) VisitGetInventoryChannelRespo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel400JSONResponse ApiError
+type GetInventoryChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel400JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel400ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel401JSONResponse ApiError
+type GetInventoryChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel401JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel401ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel404JSONResponse ApiError
+type GetInventoryChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel404JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel404ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel409JSONResponse ApiError
+type GetInventoryChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel409JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel409ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel422JSONResponse ApiError
+type GetInventoryChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel422JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel422ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel500JSONResponse ApiError
+type GetInventoryChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel500JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel500ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryChannel503JSONResponse ApiError
+type GetInventoryChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryChannel503JSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryChannel503ApplicationProblemPlusJSONResponse) VisitGetInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -7869,64 +7905,64 @@ func (response PatchInventoryChannel200JSONResponse) VisitPatchInventoryChannelR
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel400JSONResponse ApiError
+type PatchInventoryChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel400JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel400ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel401JSONResponse ApiError
+type PatchInventoryChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel401JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel401ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel404JSONResponse ApiError
+type PatchInventoryChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel404JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel404ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel409JSONResponse ApiError
+type PatchInventoryChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel409JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel409ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel422JSONResponse ApiError
+type PatchInventoryChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel422JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel422ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel500JSONResponse ApiError
+type PatchInventoryChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel500JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel500ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchInventoryChannel503JSONResponse ApiError
+type PatchInventoryChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchInventoryChannel503JSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchInventoryChannel503ApplicationProblemPlusJSONResponse) VisitPatchInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -7951,64 +7987,64 @@ func (response CreateInventoryChannel200JSONResponse) VisitCreateInventoryChanne
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel400JSONResponse ApiError
+type CreateInventoryChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel400JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel400ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel401JSONResponse ApiError
+type CreateInventoryChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel401JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel401ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel404JSONResponse ApiError
+type CreateInventoryChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel404JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel404ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel409JSONResponse ApiError
+type CreateInventoryChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel409JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel409ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel422JSONResponse ApiError
+type CreateInventoryChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel422JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel422ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel500JSONResponse ApiError
+type CreateInventoryChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel500JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel500ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateInventoryChannel503JSONResponse ApiError
+type CreateInventoryChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateInventoryChannel503JSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateInventoryChannel503ApplicationProblemPlusJSONResponse) VisitCreateInventoryChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8033,64 +8069,64 @@ func (response ApplyInventory200JSONResponse) VisitApplyInventoryResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory400JSONResponse ApiError
+type ApplyInventory400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory400JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory400ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory401JSONResponse ApiError
+type ApplyInventory401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory401JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory401ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory404JSONResponse ApiError
+type ApplyInventory404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory404JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory404ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory409JSONResponse ApiError
+type ApplyInventory409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory409JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory409ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory422JSONResponse ApiError
+type ApplyInventory422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory422JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory422ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory500JSONResponse ApiError
+type ApplyInventory500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory500JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory500ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ApplyInventory503JSONResponse ApiError
+type ApplyInventory503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ApplyInventory503JSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ApplyInventory503ApplicationProblemPlusJSONResponse) VisitApplyInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8115,64 +8151,64 @@ func (response BulkUpdateInventory200JSONResponse) VisitBulkUpdateInventoryRespo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory400JSONResponse ApiError
+type BulkUpdateInventory400ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory400JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory400ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory401JSONResponse ApiError
+type BulkUpdateInventory401ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory401JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory401ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory404JSONResponse ApiError
+type BulkUpdateInventory404ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory404JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory404ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory409JSONResponse ApiError
+type BulkUpdateInventory409ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory409JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory409ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory422JSONResponse ApiError
+type BulkUpdateInventory422ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory422JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory422ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory500JSONResponse ApiError
+type BulkUpdateInventory500ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory500JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory500ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type BulkUpdateInventory503JSONResponse ApiError
+type BulkUpdateInventory503ApplicationProblemPlusJSONResponse ApiError
 
-func (response BulkUpdateInventory503JSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response BulkUpdateInventory503ApplicationProblemPlusJSONResponse) VisitBulkUpdateInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8196,64 +8232,64 @@ func (response GetInventoryByName200JSONResponse) VisitGetInventoryByNameRespons
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName400JSONResponse ApiError
+type GetInventoryByName400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName400JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName400ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName401JSONResponse ApiError
+type GetInventoryByName401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName401JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName401ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName404JSONResponse ApiError
+type GetInventoryByName404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName404JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName404ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName409JSONResponse ApiError
+type GetInventoryByName409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName409JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName409ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName422JSONResponse ApiError
+type GetInventoryByName422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName422JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName422ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName500JSONResponse ApiError
+type GetInventoryByName500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName500JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName500ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryByName503JSONResponse ApiError
+type GetInventoryByName503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryByName503JSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryByName503ApplicationProblemPlusJSONResponse) VisitGetInventoryByNameResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8277,64 +8313,64 @@ func (response GetInventoryItems200JSONResponse) VisitGetInventoryItemsResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems400JSONResponse ApiError
+type GetInventoryItems400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems400JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems400ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems401JSONResponse ApiError
+type GetInventoryItems401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems401JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems401ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems404JSONResponse ApiError
+type GetInventoryItems404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems404JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems404ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems409JSONResponse ApiError
+type GetInventoryItems409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems409JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems409ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems422JSONResponse ApiError
+type GetInventoryItems422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems422JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems422ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems500JSONResponse ApiError
+type GetInventoryItems500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems500JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems500ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItems503JSONResponse ApiError
+type GetInventoryItems503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItems503JSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItems503ApplicationProblemPlusJSONResponse) VisitGetInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8359,64 +8395,64 @@ func (response AppendInventoryItem200JSONResponse) VisitAppendInventoryItemRespo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem400JSONResponse ApiError
+type AppendInventoryItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem400JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem400ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem401JSONResponse ApiError
+type AppendInventoryItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem401JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem401ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem404JSONResponse ApiError
+type AppendInventoryItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem404JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem404ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem409JSONResponse ApiError
+type AppendInventoryItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem409JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem409ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem422JSONResponse ApiError
+type AppendInventoryItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem422JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem422ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem500JSONResponse ApiError
+type AppendInventoryItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem500JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem500ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItem503JSONResponse ApiError
+type AppendInventoryItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItem503JSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItem503ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8441,64 +8477,64 @@ func (response AppendInventoryItems200JSONResponse) VisitAppendInventoryItemsRes
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems400JSONResponse ApiError
+type AppendInventoryItems400ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems400JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems400ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems401JSONResponse ApiError
+type AppendInventoryItems401ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems401JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems401ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems404JSONResponse ApiError
+type AppendInventoryItems404ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems404JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems404ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems409JSONResponse ApiError
+type AppendInventoryItems409ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems409JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems409ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems422JSONResponse ApiError
+type AppendInventoryItems422ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems422JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems422ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems500JSONResponse ApiError
+type AppendInventoryItems500ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems500JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems500ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendInventoryItems503JSONResponse ApiError
+type AppendInventoryItems503ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendInventoryItems503JSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendInventoryItems503ApplicationProblemPlusJSONResponse) VisitAppendInventoryItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8523,64 +8559,64 @@ func (response DeleteInventoryItem200JSONResponse) VisitDeleteInventoryItemRespo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem400JSONResponse ApiError
+type DeleteInventoryItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem400JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem400ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem401JSONResponse ApiError
+type DeleteInventoryItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem401JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem401ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem404JSONResponse ApiError
+type DeleteInventoryItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem404JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem404ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem409JSONResponse ApiError
+type DeleteInventoryItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem409JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem409ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem422JSONResponse ApiError
+type DeleteInventoryItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem422JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem422ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem500JSONResponse ApiError
+type DeleteInventoryItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem500JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem500ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteInventoryItem503JSONResponse ApiError
+type DeleteInventoryItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteInventoryItem503JSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteInventoryItem503ApplicationProblemPlusJSONResponse) VisitDeleteInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8605,64 +8641,64 @@ func (response GetInventoryItem200JSONResponse) VisitGetInventoryItemResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem400JSONResponse ApiError
+type GetInventoryItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem400JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem400ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem401JSONResponse ApiError
+type GetInventoryItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem401JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem401ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem404JSONResponse ApiError
+type GetInventoryItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem404JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem404ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem409JSONResponse ApiError
+type GetInventoryItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem409JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem409ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem422JSONResponse ApiError
+type GetInventoryItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem422JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem422ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem500JSONResponse ApiError
+type GetInventoryItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem500JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem500ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryItem503JSONResponse ApiError
+type GetInventoryItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryItem503JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryItem503ApplicationProblemPlusJSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8688,64 +8724,64 @@ func (response UpdateInventoryItem200JSONResponse) VisitUpdateInventoryItemRespo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem400JSONResponse ApiError
+type UpdateInventoryItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem400JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem400ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem401JSONResponse ApiError
+type UpdateInventoryItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem401JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem401ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem404JSONResponse ApiError
+type UpdateInventoryItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem404JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem404ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem409JSONResponse ApiError
+type UpdateInventoryItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem409JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem409ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem422JSONResponse ApiError
+type UpdateInventoryItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem422JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem422ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem500JSONResponse ApiError
+type UpdateInventoryItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem500JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem500ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateInventoryItem503JSONResponse ApiError
+type UpdateInventoryItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateInventoryItem503JSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateInventoryItem503ApplicationProblemPlusJSONResponse) VisitUpdateInventoryItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8770,64 +8806,64 @@ func (response GetInventoryReferences200JSONResponse) VisitGetInventoryReference
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences400JSONResponse ApiError
+type GetInventoryReferences400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences400JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences400ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences401JSONResponse ApiError
+type GetInventoryReferences401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences401JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences401ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences404JSONResponse ApiError
+type GetInventoryReferences404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences404JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences404ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences409JSONResponse ApiError
+type GetInventoryReferences409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences409JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences409ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences422JSONResponse ApiError
+type GetInventoryReferences422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences422JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences422ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences500JSONResponse ApiError
+type GetInventoryReferences500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences500JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences500ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetInventoryReferences503JSONResponse ApiError
+type GetInventoryReferences503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetInventoryReferences503JSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetInventoryReferences503ApplicationProblemPlusJSONResponse) VisitGetInventoryReferencesResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8851,64 +8887,64 @@ func (response GetLinkedReminders200JSONResponse) VisitGetLinkedRemindersRespons
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders400JSONResponse ApiError
+type GetLinkedReminders400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders400JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders400ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders401JSONResponse ApiError
+type GetLinkedReminders401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders401JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders401ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders404JSONResponse ApiError
+type GetLinkedReminders404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders404JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders404ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders409JSONResponse ApiError
+type GetLinkedReminders409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders409JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders409ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders422JSONResponse ApiError
+type GetLinkedReminders422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders422JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders422ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders500JSONResponse ApiError
+type GetLinkedReminders500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders500JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders500ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetLinkedReminders503JSONResponse ApiError
+type GetLinkedReminders503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetLinkedReminders503JSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetLinkedReminders503ApplicationProblemPlusJSONResponse) VisitGetLinkedRemindersResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -8932,64 +8968,64 @@ func (response GetRelatedTasks200JSONResponse) VisitGetRelatedTasksResponse(w ht
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks400JSONResponse ApiError
+type GetRelatedTasks400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks400JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks400ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks401JSONResponse ApiError
+type GetRelatedTasks401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks401JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks401ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks404JSONResponse ApiError
+type GetRelatedTasks404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks404JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks404ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks409JSONResponse ApiError
+type GetRelatedTasks409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks409JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks409ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks422JSONResponse ApiError
+type GetRelatedTasks422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks422JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks422ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks500JSONResponse ApiError
+type GetRelatedTasks500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks500JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks500ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRelatedTasks503JSONResponse ApiError
+type GetRelatedTasks503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRelatedTasks503JSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRelatedTasks503ApplicationProblemPlusJSONResponse) VisitGetRelatedTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9014,64 +9050,64 @@ func (response ReorderInventory200JSONResponse) VisitReorderInventoryResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory400JSONResponse ApiError
+type ReorderInventory400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory400JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory400ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory401JSONResponse ApiError
+type ReorderInventory401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory401JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory401ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory404JSONResponse ApiError
+type ReorderInventory404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory404JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory404ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory409JSONResponse ApiError
+type ReorderInventory409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory409JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory409ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory422JSONResponse ApiError
+type ReorderInventory422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory422JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory422ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory500JSONResponse ApiError
+type ReorderInventory500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory500JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory500ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderInventory503JSONResponse ApiError
+type ReorderInventory503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderInventory503JSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderInventory503ApplicationProblemPlusJSONResponse) VisitReorderInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9096,64 +9132,64 @@ func (response ResolveInventory200JSONResponse) VisitResolveInventoryResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory400JSONResponse ApiError
+type ResolveInventory400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory400JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory400ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory401JSONResponse ApiError
+type ResolveInventory401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory401JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory401ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory404JSONResponse ApiError
+type ResolveInventory404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory404JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory404ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory409JSONResponse ApiError
+type ResolveInventory409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory409JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory409ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory422JSONResponse ApiError
+type ResolveInventory422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory422JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory422ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory500JSONResponse ApiError
+type ResolveInventory500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory500JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory500ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResolveInventory503JSONResponse ApiError
+type ResolveInventory503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResolveInventory503JSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResolveInventory503ApplicationProblemPlusJSONResponse) VisitResolveInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9176,64 +9212,64 @@ func (response ListListChannels200JSONResponse) VisitListListChannelsResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels400JSONResponse ApiError
+type ListListChannels400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels400JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels400ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels401JSONResponse ApiError
+type ListListChannels401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels401JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels401ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels404JSONResponse ApiError
+type ListListChannels404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels404JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels404ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels409JSONResponse ApiError
+type ListListChannels409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels409JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels409ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels422JSONResponse ApiError
+type ListListChannels422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels422JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels422ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels500JSONResponse ApiError
+type ListListChannels500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels500JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels500ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListListChannels503JSONResponse ApiError
+type ListListChannels503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListListChannels503JSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListListChannels503ApplicationProblemPlusJSONResponse) VisitListListChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9256,64 +9292,64 @@ func (response DeleteListChannel204Response) VisitDeleteListChannelResponse(w ht
 	return nil
 }
 
-type DeleteListChannel400JSONResponse ApiError
+type DeleteListChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel400JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel400ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListChannel401JSONResponse ApiError
+type DeleteListChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel401JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel401ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListChannel404JSONResponse ApiError
+type DeleteListChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel404JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel404ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListChannel409JSONResponse ApiError
+type DeleteListChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel409JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel409ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListChannel422JSONResponse ApiError
+type DeleteListChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel422JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel422ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListChannel500JSONResponse ApiError
+type DeleteListChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel500JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel500ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListChannel503JSONResponse ApiError
+type DeleteListChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListChannel503JSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListChannel503ApplicationProblemPlusJSONResponse) VisitDeleteListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9337,64 +9373,64 @@ func (response GetListChannel200JSONResponse) VisitGetListChannelResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel400JSONResponse ApiError
+type GetListChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel400JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel400ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel401JSONResponse ApiError
+type GetListChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel401JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel401ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel404JSONResponse ApiError
+type GetListChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel404JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel404ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel409JSONResponse ApiError
+type GetListChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel409JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel409ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel422JSONResponse ApiError
+type GetListChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel422JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel422ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel500JSONResponse ApiError
+type GetListChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel500JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel500ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListChannel503JSONResponse ApiError
+type GetListChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListChannel503JSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListChannel503ApplicationProblemPlusJSONResponse) VisitGetListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9419,64 +9455,64 @@ func (response PatchListChannel200JSONResponse) VisitPatchListChannelResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel400JSONResponse ApiError
+type PatchListChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel400JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel400ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel401JSONResponse ApiError
+type PatchListChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel401JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel401ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel404JSONResponse ApiError
+type PatchListChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel404JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel404ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel409JSONResponse ApiError
+type PatchListChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel409JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel409ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel422JSONResponse ApiError
+type PatchListChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel422JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel422ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel500JSONResponse ApiError
+type PatchListChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel500JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel500ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchListChannel503JSONResponse ApiError
+type PatchListChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchListChannel503JSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchListChannel503ApplicationProblemPlusJSONResponse) VisitPatchListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9501,64 +9537,64 @@ func (response CreateListChannel200JSONResponse) VisitCreateListChannelResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel400JSONResponse ApiError
+type CreateListChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel400JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel400ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel401JSONResponse ApiError
+type CreateListChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel401JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel401ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel404JSONResponse ApiError
+type CreateListChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel404JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel404ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel409JSONResponse ApiError
+type CreateListChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel409JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel409ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel422JSONResponse ApiError
+type CreateListChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel422JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel422ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel500JSONResponse ApiError
+type CreateListChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel500JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel500ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateListChannel503JSONResponse ApiError
+type CreateListChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateListChannel503JSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateListChannel503ApplicationProblemPlusJSONResponse) VisitCreateListChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9582,64 +9618,64 @@ func (response GetListItems200JSONResponse) VisitGetListItemsResponse(w http.Res
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems400JSONResponse ApiError
+type GetListItems400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems400JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems400ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems401JSONResponse ApiError
+type GetListItems401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems401JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems401ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems404JSONResponse ApiError
+type GetListItems404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems404JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems404ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems409JSONResponse ApiError
+type GetListItems409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems409JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems409ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems422JSONResponse ApiError
+type GetListItems422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems422JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems422ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems500JSONResponse ApiError
+type GetListItems500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems500JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems500ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListItems503JSONResponse ApiError
+type GetListItems503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListItems503JSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListItems503ApplicationProblemPlusJSONResponse) VisitGetListItemsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9664,64 +9700,64 @@ func (response AppendListItem200JSONResponse) VisitAppendListItemResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem400JSONResponse ApiError
+type AppendListItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem400JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem400ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem401JSONResponse ApiError
+type AppendListItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem401JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem401ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem404JSONResponse ApiError
+type AppendListItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem404JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem404ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem409JSONResponse ApiError
+type AppendListItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem409JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem409ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem422JSONResponse ApiError
+type AppendListItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem422JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem422ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem500JSONResponse ApiError
+type AppendListItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem500JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem500ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type AppendListItem503JSONResponse ApiError
+type AppendListItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response AppendListItem503JSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response AppendListItem503ApplicationProblemPlusJSONResponse) VisitAppendListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9746,64 +9782,64 @@ func (response DeleteListItem200JSONResponse) VisitDeleteListItemResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem400JSONResponse ApiError
+type DeleteListItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem400JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem400ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem401JSONResponse ApiError
+type DeleteListItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem401JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem401ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem404JSONResponse ApiError
+type DeleteListItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem404JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem404ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem409JSONResponse ApiError
+type DeleteListItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem409JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem409ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem422JSONResponse ApiError
+type DeleteListItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem422JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem422ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem500JSONResponse ApiError
+type DeleteListItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem500JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem500ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteListItem503JSONResponse ApiError
+type DeleteListItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteListItem503JSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteListItem503ApplicationProblemPlusJSONResponse) VisitDeleteListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9829,64 +9865,64 @@ func (response UpdateListItem200JSONResponse) VisitUpdateListItemResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem400JSONResponse ApiError
+type UpdateListItem400ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem400JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem400ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem401JSONResponse ApiError
+type UpdateListItem401ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem401JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem401ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem404JSONResponse ApiError
+type UpdateListItem404ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem404JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem404ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem409JSONResponse ApiError
+type UpdateListItem409ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem409JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem409ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem422JSONResponse ApiError
+type UpdateListItem422ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem422JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem422ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem500JSONResponse ApiError
+type UpdateListItem500ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem500JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem500ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type UpdateListItem503JSONResponse ApiError
+type UpdateListItem503ApplicationProblemPlusJSONResponse ApiError
 
-func (response UpdateListItem503JSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response UpdateListItem503ApplicationProblemPlusJSONResponse) VisitUpdateListItemResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9911,64 +9947,64 @@ func (response ReorderList200JSONResponse) VisitReorderListResponse(w http.Respo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList400JSONResponse ApiError
+type ReorderList400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList400JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList400ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList401JSONResponse ApiError
+type ReorderList401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList401JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList401ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList404JSONResponse ApiError
+type ReorderList404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList404JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList404ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList409JSONResponse ApiError
+type ReorderList409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList409JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList409ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList422JSONResponse ApiError
+type ReorderList422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList422JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList422ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList500JSONResponse ApiError
+type ReorderList500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList500JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList500ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderList503JSONResponse ApiError
+type ReorderList503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderList503JSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderList503ApplicationProblemPlusJSONResponse) VisitReorderListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -9993,64 +10029,64 @@ func (response SaveList200JSONResponse) VisitSaveListResponse(w http.ResponseWri
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList400JSONResponse ApiError
+type SaveList400ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList400JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList400ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList401JSONResponse ApiError
+type SaveList401ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList401JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList401ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList404JSONResponse ApiError
+type SaveList404ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList404JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList404ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList409JSONResponse ApiError
+type SaveList409ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList409JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList409ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList422JSONResponse ApiError
+type SaveList422ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList422JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList422ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList500JSONResponse ApiError
+type SaveList500ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList500JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList500ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SaveList503JSONResponse ApiError
+type SaveList503ApplicationProblemPlusJSONResponse ApiError
 
-func (response SaveList503JSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SaveList503ApplicationProblemPlusJSONResponse) VisitSaveListResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10074,64 +10110,64 @@ func (response GetListSnapshot200JSONResponse) VisitGetListSnapshotResponse(w ht
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot400JSONResponse ApiError
+type GetListSnapshot400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot400JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot400ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot401JSONResponse ApiError
+type GetListSnapshot401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot401JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot401ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot404JSONResponse ApiError
+type GetListSnapshot404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot404JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot404ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot409JSONResponse ApiError
+type GetListSnapshot409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot409JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot409ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot422JSONResponse ApiError
+type GetListSnapshot422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot422JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot422ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot500JSONResponse ApiError
+type GetListSnapshot500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot500JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot500ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetListSnapshot503JSONResponse ApiError
+type GetListSnapshot503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetListSnapshot503JSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetListSnapshot503ApplicationProblemPlusJSONResponse) VisitGetListSnapshotResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10154,64 +10190,64 @@ func (response GetNurseryMenuChannel200JSONResponse) VisitGetNurseryMenuChannelR
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel400JSONResponse ApiError
+type GetNurseryMenuChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel400JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel400ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel401JSONResponse ApiError
+type GetNurseryMenuChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel401JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel401ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel404JSONResponse ApiError
+type GetNurseryMenuChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel404JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel404ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel409JSONResponse ApiError
+type GetNurseryMenuChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel409JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel409ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel422JSONResponse ApiError
+type GetNurseryMenuChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel422JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel422ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel500JSONResponse ApiError
+type GetNurseryMenuChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel500JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel500ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenuChannel503JSONResponse ApiError
+type GetNurseryMenuChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenuChannel503JSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenuChannel503ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10235,64 +10271,64 @@ func (response SetNurseryMenuChannel200JSONResponse) VisitSetNurseryMenuChannelR
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel400JSONResponse ApiError
+type SetNurseryMenuChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel400JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel400ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel401JSONResponse ApiError
+type SetNurseryMenuChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel401JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel401ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel404JSONResponse ApiError
+type SetNurseryMenuChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel404JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel404ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel409JSONResponse ApiError
+type SetNurseryMenuChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel409JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel409ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel422JSONResponse ApiError
+type SetNurseryMenuChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel422JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel422ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel500JSONResponse ApiError
+type SetNurseryMenuChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel500JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel500ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetNurseryMenuChannel503JSONResponse ApiError
+type SetNurseryMenuChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetNurseryMenuChannel503JSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetNurseryMenuChannel503ApplicationProblemPlusJSONResponse) VisitSetNurseryMenuChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10315,64 +10351,64 @@ func (response ListNurseryMenus200JSONResponse) VisitListNurseryMenusResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus400JSONResponse ApiError
+type ListNurseryMenus400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus400JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus400ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus401JSONResponse ApiError
+type ListNurseryMenus401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus401JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus401ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus404JSONResponse ApiError
+type ListNurseryMenus404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus404JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus404ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus409JSONResponse ApiError
+type ListNurseryMenus409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus409JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus409ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus422JSONResponse ApiError
+type ListNurseryMenus422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus422JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus422ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus500JSONResponse ApiError
+type ListNurseryMenus500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus500JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus500ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListNurseryMenus503JSONResponse ApiError
+type ListNurseryMenus503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListNurseryMenus503JSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListNurseryMenus503ApplicationProblemPlusJSONResponse) VisitListNurseryMenusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10396,64 +10432,64 @@ func (response PutNurseryMenusBatch200JSONResponse) VisitPutNurseryMenusBatchRes
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch400JSONResponse ApiError
+type PutNurseryMenusBatch400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch400JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch400ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch401JSONResponse ApiError
+type PutNurseryMenusBatch401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch401JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch401ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch404JSONResponse ApiError
+type PutNurseryMenusBatch404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch404JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch404ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch409JSONResponse ApiError
+type PutNurseryMenusBatch409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch409JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch409ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch422JSONResponse ApiError
+type PutNurseryMenusBatch422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch422JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch422ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch500JSONResponse ApiError
+type PutNurseryMenusBatch500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch500JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch500ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenusBatch503JSONResponse ApiError
+type PutNurseryMenusBatch503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenusBatch503JSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenusBatch503ApplicationProblemPlusJSONResponse) VisitPutNurseryMenusBatchResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10476,64 +10512,64 @@ func (response DeleteNurseryMenu204Response) VisitDeleteNurseryMenuResponse(w ht
 	return nil
 }
 
-type DeleteNurseryMenu400JSONResponse ApiError
+type DeleteNurseryMenu400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu400JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu400ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteNurseryMenu401JSONResponse ApiError
+type DeleteNurseryMenu401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu401JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu401ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteNurseryMenu404JSONResponse ApiError
+type DeleteNurseryMenu404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu404JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu404ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteNurseryMenu409JSONResponse ApiError
+type DeleteNurseryMenu409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu409JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu409ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteNurseryMenu422JSONResponse ApiError
+type DeleteNurseryMenu422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu422JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu422ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteNurseryMenu500JSONResponse ApiError
+type DeleteNurseryMenu500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu500JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu500ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteNurseryMenu503JSONResponse ApiError
+type DeleteNurseryMenu503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteNurseryMenu503JSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteNurseryMenu503ApplicationProblemPlusJSONResponse) VisitDeleteNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10557,64 +10593,64 @@ func (response GetNurseryMenu200JSONResponse) VisitGetNurseryMenuResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu400JSONResponse ApiError
+type GetNurseryMenu400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu400JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu400ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu401JSONResponse ApiError
+type GetNurseryMenu401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu401JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu401ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu404JSONResponse ApiError
+type GetNurseryMenu404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu404JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu404ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu409JSONResponse ApiError
+type GetNurseryMenu409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu409JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu409ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu422JSONResponse ApiError
+type GetNurseryMenu422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu422JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu422ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu500JSONResponse ApiError
+type GetNurseryMenu500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu500JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu500ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetNurseryMenu503JSONResponse ApiError
+type GetNurseryMenu503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetNurseryMenu503JSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetNurseryMenu503ApplicationProblemPlusJSONResponse) VisitGetNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10639,64 +10675,64 @@ func (response PutNurseryMenu200JSONResponse) VisitPutNurseryMenuResponse(w http
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu400JSONResponse ApiError
+type PutNurseryMenu400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu400JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu400ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu401JSONResponse ApiError
+type PutNurseryMenu401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu401JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu401ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu404JSONResponse ApiError
+type PutNurseryMenu404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu404JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu404ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu409JSONResponse ApiError
+type PutNurseryMenu409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu409JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu409ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu422JSONResponse ApiError
+type PutNurseryMenu422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu422JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu422ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu500JSONResponse ApiError
+type PutNurseryMenu500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu500JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu500ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PutNurseryMenu503JSONResponse ApiError
+type PutNurseryMenu503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PutNurseryMenu503JSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PutNurseryMenu503ApplicationProblemPlusJSONResponse) VisitPutNurseryMenuResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10723,64 +10759,64 @@ func (response SetOutputCardView200JSONResponse) VisitSetOutputCardViewResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView400JSONResponse ApiError
+type SetOutputCardView400ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView400JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView400ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView401JSONResponse ApiError
+type SetOutputCardView401ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView401JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView401ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView404JSONResponse ApiError
+type SetOutputCardView404ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView404JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView404ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView409JSONResponse ApiError
+type SetOutputCardView409ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView409JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView409ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView422JSONResponse ApiError
+type SetOutputCardView422ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView422JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView422ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView500JSONResponse ApiError
+type SetOutputCardView500ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView500JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView500ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type SetOutputCardView503JSONResponse ApiError
+type SetOutputCardView503ApplicationProblemPlusJSONResponse ApiError
 
-func (response SetOutputCardView503JSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response SetOutputCardView503ApplicationProblemPlusJSONResponse) VisitSetOutputCardViewResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10804,64 +10840,64 @@ func (response RequestDeleteAll200JSONResponse) VisitRequestDeleteAllResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll400JSONResponse ApiError
+type RequestDeleteAll400ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll400JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll400ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll401JSONResponse ApiError
+type RequestDeleteAll401ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll401JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll401ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll404JSONResponse ApiError
+type RequestDeleteAll404ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll404JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll404ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll409JSONResponse ApiError
+type RequestDeleteAll409ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll409JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll409ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll422JSONResponse ApiError
+type RequestDeleteAll422ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll422JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll422ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll500JSONResponse ApiError
+type RequestDeleteAll500ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll500JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll500ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RequestDeleteAll503JSONResponse ApiError
+type RequestDeleteAll503ApplicationProblemPlusJSONResponse ApiError
 
-func (response RequestDeleteAll503JSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RequestDeleteAll503ApplicationProblemPlusJSONResponse) VisitRequestDeleteAllResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10886,64 +10922,64 @@ func (response InitializeOutputs200JSONResponse) VisitInitializeOutputsResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs400JSONResponse ApiError
+type InitializeOutputs400ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs400JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs400ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs401JSONResponse ApiError
+type InitializeOutputs401ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs401JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs401ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs404JSONResponse ApiError
+type InitializeOutputs404ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs404JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs404ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs409JSONResponse ApiError
+type InitializeOutputs409ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs409JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs409ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs422JSONResponse ApiError
+type InitializeOutputs422ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs422JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs422ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs500JSONResponse ApiError
+type InitializeOutputs500ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs500JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs500ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type InitializeOutputs503JSONResponse ApiError
+type InitializeOutputs503ApplicationProblemPlusJSONResponse ApiError
 
-func (response InitializeOutputs503JSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response InitializeOutputs503ApplicationProblemPlusJSONResponse) VisitInitializeOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -10967,64 +11003,64 @@ func (response GetOutputJob200JSONResponse) VisitGetOutputJobResponse(w http.Res
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob400JSONResponse ApiError
+type GetOutputJob400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob400JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob400ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob401JSONResponse ApiError
+type GetOutputJob401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob401JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob401ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob404JSONResponse ApiError
+type GetOutputJob404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob404JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob404ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob409JSONResponse ApiError
+type GetOutputJob409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob409JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob409ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob422JSONResponse ApiError
+type GetOutputJob422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob422JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob422ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob500JSONResponse ApiError
+type GetOutputJob500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob500JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob500ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputJob503JSONResponse ApiError
+type GetOutputJob503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputJob503JSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputJob503ApplicationProblemPlusJSONResponse) VisitGetOutputJobResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11048,64 +11084,64 @@ func (response RecordOutputEvent200JSONResponse) VisitRecordOutputEventResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent400JSONResponse ApiError
+type RecordOutputEvent400ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent400JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent400ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent401JSONResponse ApiError
+type RecordOutputEvent401ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent401JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent401ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent404JSONResponse ApiError
+type RecordOutputEvent404ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent404JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent404ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent409JSONResponse ApiError
+type RecordOutputEvent409ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent409JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent409ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent422JSONResponse ApiError
+type RecordOutputEvent422ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent422JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent422ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent500JSONResponse ApiError
+type RecordOutputEvent500ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent500JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent500ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RecordOutputEvent503JSONResponse ApiError
+type RecordOutputEvent503ApplicationProblemPlusJSONResponse ApiError
 
-func (response RecordOutputEvent503JSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RecordOutputEvent503ApplicationProblemPlusJSONResponse) VisitRecordOutputEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11130,64 +11166,64 @@ func (response RedrawOutputs200JSONResponse) VisitRedrawOutputsResponse(w http.R
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs400JSONResponse ApiError
+type RedrawOutputs400ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs400JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs400ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs401JSONResponse ApiError
+type RedrawOutputs401ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs401JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs401ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs404JSONResponse ApiError
+type RedrawOutputs404ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs404JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs404ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs409JSONResponse ApiError
+type RedrawOutputs409ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs409JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs409ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs422JSONResponse ApiError
+type RedrawOutputs422ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs422JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs422ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs500JSONResponse ApiError
+type RedrawOutputs500ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs500JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs500ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type RedrawOutputs503JSONResponse ApiError
+type RedrawOutputs503ApplicationProblemPlusJSONResponse ApiError
 
-func (response RedrawOutputs503JSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response RedrawOutputs503ApplicationProblemPlusJSONResponse) VisitRedrawOutputsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11210,64 +11246,64 @@ func (response GetOutputStatus200JSONResponse) VisitGetOutputStatusResponse(w ht
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus400JSONResponse ApiError
+type GetOutputStatus400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus400JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus400ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus401JSONResponse ApiError
+type GetOutputStatus401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus401JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus401ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus404JSONResponse ApiError
+type GetOutputStatus404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus404JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus404ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus409JSONResponse ApiError
+type GetOutputStatus409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus409JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus409ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus422JSONResponse ApiError
+type GetOutputStatus422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus422JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus422ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus500JSONResponse ApiError
+type GetOutputStatus500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus500JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus500ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetOutputStatus503JSONResponse ApiError
+type GetOutputStatus503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetOutputStatus503JSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetOutputStatus503ApplicationProblemPlusJSONResponse) VisitGetOutputStatusResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11290,64 +11326,64 @@ func (response ListRemindChannels200JSONResponse) VisitListRemindChannelsRespons
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels400JSONResponse ApiError
+type ListRemindChannels400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels400JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels400ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels401JSONResponse ApiError
+type ListRemindChannels401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels401JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels401ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels404JSONResponse ApiError
+type ListRemindChannels404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels404JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels404ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels409JSONResponse ApiError
+type ListRemindChannels409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels409JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels409ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels422JSONResponse ApiError
+type ListRemindChannels422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels422JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels422ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels500JSONResponse ApiError
+type ListRemindChannels500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels500JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels500ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ListRemindChannels503JSONResponse ApiError
+type ListRemindChannels503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ListRemindChannels503JSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ListRemindChannels503ApplicationProblemPlusJSONResponse) VisitListRemindChannelsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11370,64 +11406,64 @@ func (response DeleteRemindChannel204Response) VisitDeleteRemindChannelResponse(
 	return nil
 }
 
-type DeleteRemindChannel400JSONResponse ApiError
+type DeleteRemindChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel400JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel400ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteRemindChannel401JSONResponse ApiError
+type DeleteRemindChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel401JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel401ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteRemindChannel404JSONResponse ApiError
+type DeleteRemindChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel404JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel404ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteRemindChannel409JSONResponse ApiError
+type DeleteRemindChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel409JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel409ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteRemindChannel422JSONResponse ApiError
+type DeleteRemindChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel422JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel422ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteRemindChannel500JSONResponse ApiError
+type DeleteRemindChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel500JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel500ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteRemindChannel503JSONResponse ApiError
+type DeleteRemindChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteRemindChannel503JSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteRemindChannel503ApplicationProblemPlusJSONResponse) VisitDeleteRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11451,64 +11487,64 @@ func (response GetRemindChannel200JSONResponse) VisitGetRemindChannelResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel400JSONResponse ApiError
+type GetRemindChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel400JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel400ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel401JSONResponse ApiError
+type GetRemindChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel401JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel401ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel404JSONResponse ApiError
+type GetRemindChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel404JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel404ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel409JSONResponse ApiError
+type GetRemindChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel409JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel409ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel422JSONResponse ApiError
+type GetRemindChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel422JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel422ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel500JSONResponse ApiError
+type GetRemindChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel500JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel500ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetRemindChannel503JSONResponse ApiError
+type GetRemindChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetRemindChannel503JSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetRemindChannel503ApplicationProblemPlusJSONResponse) VisitGetRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11533,64 +11569,64 @@ func (response PatchRemindChannel200JSONResponse) VisitPatchRemindChannelRespons
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel400JSONResponse ApiError
+type PatchRemindChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel400JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel400ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel401JSONResponse ApiError
+type PatchRemindChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel401JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel401ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel404JSONResponse ApiError
+type PatchRemindChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel404JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel404ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel409JSONResponse ApiError
+type PatchRemindChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel409JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel409ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel422JSONResponse ApiError
+type PatchRemindChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel422JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel422ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel500JSONResponse ApiError
+type PatchRemindChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel500JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel500ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchRemindChannel503JSONResponse ApiError
+type PatchRemindChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchRemindChannel503JSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchRemindChannel503ApplicationProblemPlusJSONResponse) VisitPatchRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11615,64 +11651,64 @@ func (response CreateRemindChannel200JSONResponse) VisitCreateRemindChannelRespo
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel400JSONResponse ApiError
+type CreateRemindChannel400ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel400JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel400ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel401JSONResponse ApiError
+type CreateRemindChannel401ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel401JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel401ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel404JSONResponse ApiError
+type CreateRemindChannel404ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel404JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel404ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel409JSONResponse ApiError
+type CreateRemindChannel409ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel409JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel409ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel422JSONResponse ApiError
+type CreateRemindChannel422ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel422JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel422ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel500JSONResponse ApiError
+type CreateRemindChannel500ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel500JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel500ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateRemindChannel503JSONResponse ApiError
+type CreateRemindChannel503ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateRemindChannel503JSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateRemindChannel503ApplicationProblemPlusJSONResponse) VisitCreateRemindChannelResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11696,64 +11732,64 @@ func (response GetTaskByMessage200JSONResponse) VisitGetTaskByMessageResponse(w 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage400JSONResponse ApiError
+type GetTaskByMessage400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage400JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage400ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage401JSONResponse ApiError
+type GetTaskByMessage401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage401JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage401ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage404JSONResponse ApiError
+type GetTaskByMessage404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage404JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage404ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage409JSONResponse ApiError
+type GetTaskByMessage409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage409JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage409ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage422JSONResponse ApiError
+type GetTaskByMessage422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage422JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage422ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage500JSONResponse ApiError
+type GetTaskByMessage500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage500JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage500ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTaskByMessage503JSONResponse ApiError
+type GetTaskByMessage503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTaskByMessage503JSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTaskByMessage503ApplicationProblemPlusJSONResponse) VisitGetTaskByMessageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11778,64 +11814,64 @@ func (response LinkInventory200JSONResponse) VisitLinkInventoryResponse(w http.R
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory400JSONResponse ApiError
+type LinkInventory400ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory400JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory400ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory401JSONResponse ApiError
+type LinkInventory401ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory401JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory401ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory404JSONResponse ApiError
+type LinkInventory404ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory404JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory404ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory409JSONResponse ApiError
+type LinkInventory409ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory409JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory409ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory422JSONResponse ApiError
+type LinkInventory422ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory422JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory422ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory500JSONResponse ApiError
+type LinkInventory500ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory500JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory500ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type LinkInventory503JSONResponse ApiError
+type LinkInventory503ApplicationProblemPlusJSONResponse ApiError
 
-func (response LinkInventory503JSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response LinkInventory503ApplicationProblemPlusJSONResponse) VisitLinkInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11860,64 +11896,64 @@ func (response ReorderTasks200JSONResponse) VisitReorderTasksResponse(w http.Res
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks400JSONResponse ApiError
+type ReorderTasks400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks400JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks400ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks401JSONResponse ApiError
+type ReorderTasks401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks401JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks401ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks404JSONResponse ApiError
+type ReorderTasks404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks404JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks404ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks409JSONResponse ApiError
+type ReorderTasks409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks409JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks409ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks422JSONResponse ApiError
+type ReorderTasks422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks422JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks422ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks500JSONResponse ApiError
+type ReorderTasks500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks500JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks500ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ReorderTasks503JSONResponse ApiError
+type ReorderTasks503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ReorderTasks503JSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ReorderTasks503ApplicationProblemPlusJSONResponse) VisitReorderTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -11941,64 +11977,64 @@ func (response GetTasks200JSONResponse) VisitGetTasksResponse(w http.ResponseWri
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks400JSONResponse ApiError
+type GetTasks400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks400JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks400ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks401JSONResponse ApiError
+type GetTasks401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks401JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks401ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks404JSONResponse ApiError
+type GetTasks404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks404JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks404ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks409JSONResponse ApiError
+type GetTasks409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks409JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks409ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks422JSONResponse ApiError
+type GetTasks422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks422JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks422ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks500JSONResponse ApiError
+type GetTasks500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks500JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks500ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTasks503JSONResponse ApiError
+type GetTasks503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTasks503JSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTasks503ApplicationProblemPlusJSONResponse) VisitGetTasksResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12023,64 +12059,64 @@ func (response CreateTask200JSONResponse) VisitCreateTaskResponse(w http.Respons
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask400JSONResponse ApiError
+type CreateTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask400JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask400ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask401JSONResponse ApiError
+type CreateTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask401JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask401ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask404JSONResponse ApiError
+type CreateTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask404JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask404ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask409JSONResponse ApiError
+type CreateTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask409JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask409ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask422JSONResponse ApiError
+type CreateTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask422JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask422ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask500JSONResponse ApiError
+type CreateTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask500JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask500ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CreateTask503JSONResponse ApiError
+type CreateTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response CreateTask503JSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CreateTask503ApplicationProblemPlusJSONResponse) VisitCreateTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12104,64 +12140,64 @@ func (response DeleteTask204Response) VisitDeleteTaskResponse(w http.ResponseWri
 	return nil
 }
 
-type DeleteTask400JSONResponse ApiError
+type DeleteTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask400JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask400ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteTask401JSONResponse ApiError
+type DeleteTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask401JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask401ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteTask404JSONResponse ApiError
+type DeleteTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask404JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask404ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteTask409JSONResponse ApiError
+type DeleteTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask409JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask409ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteTask422JSONResponse ApiError
+type DeleteTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask422JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask422ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteTask500JSONResponse ApiError
+type DeleteTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask500JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask500ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type DeleteTask503JSONResponse ApiError
+type DeleteTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response DeleteTask503JSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response DeleteTask503ApplicationProblemPlusJSONResponse) VisitDeleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12186,64 +12222,64 @@ func (response GetTask200JSONResponse) VisitGetTaskResponse(w http.ResponseWrite
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask400JSONResponse ApiError
+type GetTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask400JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask400ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask401JSONResponse ApiError
+type GetTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask401JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask401ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask404JSONResponse ApiError
+type GetTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask404JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask404ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask409JSONResponse ApiError
+type GetTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask409JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask409ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask422JSONResponse ApiError
+type GetTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask422JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask422ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask500JSONResponse ApiError
+type GetTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask500JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask500ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type GetTask503JSONResponse ApiError
+type GetTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response GetTask503JSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response GetTask503ApplicationProblemPlusJSONResponse) VisitGetTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12269,64 +12305,64 @@ func (response PatchTask200JSONResponse) VisitPatchTaskResponse(w http.ResponseW
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask400JSONResponse ApiError
+type PatchTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask400JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask400ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask401JSONResponse ApiError
+type PatchTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask401JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask401ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask404JSONResponse ApiError
+type PatchTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask404JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask404ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask409JSONResponse ApiError
+type PatchTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask409JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask409ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask422JSONResponse ApiError
+type PatchTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask422JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask422ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask500JSONResponse ApiError
+type PatchTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask500JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask500ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PatchTask503JSONResponse ApiError
+type PatchTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PatchTask503JSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PatchTask503ApplicationProblemPlusJSONResponse) VisitPatchTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12352,64 +12388,64 @@ func (response CompleteTask200JSONResponse) VisitCompleteTaskResponse(w http.Res
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask400JSONResponse ApiError
+type CompleteTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask400JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask400ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask401JSONResponse ApiError
+type CompleteTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask401JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask401ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask404JSONResponse ApiError
+type CompleteTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask404JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask404ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask409JSONResponse ApiError
+type CompleteTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask409JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask409ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask422JSONResponse ApiError
+type CompleteTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask422JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask422ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask500JSONResponse ApiError
+type CompleteTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask500JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask500ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CompleteTask503JSONResponse ApiError
+type CompleteTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response CompleteTask503JSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CompleteTask503ApplicationProblemPlusJSONResponse) VisitCompleteTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12435,64 +12471,64 @@ func (response EditTaskInventory200JSONResponse) VisitEditTaskInventoryResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory400JSONResponse ApiError
+type EditTaskInventory400ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory400JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory400ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory401JSONResponse ApiError
+type EditTaskInventory401ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory401JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory401ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory404JSONResponse ApiError
+type EditTaskInventory404ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory404JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory404ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory409JSONResponse ApiError
+type EditTaskInventory409ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory409JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory409ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory422JSONResponse ApiError
+type EditTaskInventory422ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory422JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory422ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory500JSONResponse ApiError
+type EditTaskInventory500ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory500JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory500ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type EditTaskInventory503JSONResponse ApiError
+type EditTaskInventory503ApplicationProblemPlusJSONResponse ApiError
 
-func (response EditTaskInventory503JSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response EditTaskInventory503ApplicationProblemPlusJSONResponse) VisitEditTaskInventoryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12518,64 +12554,64 @@ func (response PauseTask200JSONResponse) VisitPauseTaskResponse(w http.ResponseW
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask400JSONResponse ApiError
+type PauseTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask400JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask400ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask401JSONResponse ApiError
+type PauseTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask401JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask401ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask404JSONResponse ApiError
+type PauseTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask404JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask404ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask409JSONResponse ApiError
+type PauseTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask409JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask409ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask422JSONResponse ApiError
+type PauseTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask422JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask422ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask500JSONResponse ApiError
+type PauseTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask500JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask500ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type PauseTask503JSONResponse ApiError
+type PauseTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response PauseTask503JSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response PauseTask503ApplicationProblemPlusJSONResponse) VisitPauseTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12601,64 +12637,64 @@ func (response ResumeTask200JSONResponse) VisitResumeTaskResponse(w http.Respons
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask400JSONResponse ApiError
+type ResumeTask400ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask400JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask400ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask401JSONResponse ApiError
+type ResumeTask401ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask401JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask401ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask404JSONResponse ApiError
+type ResumeTask404ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask404JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask404ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask409JSONResponse ApiError
+type ResumeTask409ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask409JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask409ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask422JSONResponse ApiError
+type ResumeTask422ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask422JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask422ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask500JSONResponse ApiError
+type ResumeTask500ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask500JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask500ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type ResumeTask503JSONResponse ApiError
+type ResumeTask503ApplicationProblemPlusJSONResponse ApiError
 
-func (response ResumeTask503JSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response ResumeTask503ApplicationProblemPlusJSONResponse) VisitResumeTaskResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -12683,64 +12719,64 @@ func (response CheckTaskShortage200JSONResponse) VisitCheckTaskShortageResponse(
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage400JSONResponse ApiError
+type CheckTaskShortage400ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage400JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage400ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(400)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage401JSONResponse ApiError
+type CheckTaskShortage401ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage401JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage401ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(401)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage404JSONResponse ApiError
+type CheckTaskShortage404ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage404JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage404ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage409JSONResponse ApiError
+type CheckTaskShortage409ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage409JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage409ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage422JSONResponse ApiError
+type CheckTaskShortage422ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage422JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage422ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(422)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage500JSONResponse ApiError
+type CheckTaskShortage500ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage500JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage500ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(500)
 
 	return json.NewEncoder(w).Encode(response)
 }
 
-type CheckTaskShortage503JSONResponse ApiError
+type CheckTaskShortage503ApplicationProblemPlusJSONResponse ApiError
 
-func (response CheckTaskShortage503JSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
-	w.Header().Set("Content-Type", "application/json")
+func (response CheckTaskShortage503ApplicationProblemPlusJSONResponse) VisitCheckTaskShortageResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(503)
 
 	return json.NewEncoder(w).Encode(response)
@@ -14930,111 +14966,114 @@ func (sh *strictHandler) CheckTaskShortage(w http.ResponseWriter, r *http.Reques
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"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",
+	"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",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file

@@ -44,14 +44,14 @@ func NewHandler(cfg Config) (http.Handler, error) {
 		provided := sha256.Sum256([]byte(r.Header.Get("Authorization")))
 		if len(r.Header.Values("Authorization")) != 1 || subtle.ConstantTimeCompare(expected[:], provided[:]) != 1 {
 			w.Header().Set("WWW-Authenticate", "Bearer")
-			writeJSON(w, http.StatusUnauthorized, api.ApiError{Code: api.ApiErrorCodeUnauthorized})
+			writeProblem(w, http.StatusUnauthorized, api.ApiError{Code: api.ApiErrorCodeUnauthorized})
 			return
 		}
 		budget := 5000
 		if value := r.Header.Get("X-Core-Timeout-Ms"); value != "" {
 			n, err := strconv.Atoi(value)
 			if err != nil || n < 1 || n > 5000 {
-				writeJSON(w, http.StatusBadRequest, api.ApiError{Code: api.ApiErrorCodeInvalidInput})
+				writeProblem(w, 400, invalidInput(violation("header", "X-Core-Timeout-Ms", "Expected an integer from 1 to 5000.")))
 				return
 			}
 			budget = n

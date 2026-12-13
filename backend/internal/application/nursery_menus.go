@@ -2,6 +2,7 @@ package application
 
 import (
 	"context"
+	"errors"
 	"sort"
 	"time"
 
@@ -35,10 +36,7 @@ func (s *Service) GetNurseryMenu(ctx context.Context, date string) (*domain.Nurs
 }
 
 func (s *Service) ListNurseryMenus(ctx context.Context, from, to string) ([]domain.NurseryMenu, error) {
-	if e := validateNurseryDate(from, "from"); e != nil {
-		return nil, e
-	}
-	if e := validateNurseryDate(to, "to"); e != nil {
+	if e := errors.Join(validateNurseryDate(from, "from"), validateNurseryDate(to, "to")); e != nil {
 		return nil, e
 	}
 	start, _ := time.Parse(time.DateOnly, from)
@@ -65,16 +63,21 @@ func (s *Service) PutNurseryMenus(ctx context.Context, entries []NurseryMenuEntr
 	}
 	menus := make([]domain.NurseryMenu, 0, len(entries))
 	seen := map[string]bool{}
-	for _, entry := range entries {
+	var issues domain.ItemErrors
+	for index, entry := range entries {
 		menu, e := domain.NewNurseryMenu(domain.NurseryMenu{Date: entry.Date, Lunch: entry.Lunch, Snack: entry.Snack, LunchIngredients: entry.LunchIngredients, SnackIngredients: entry.SnackIngredients})
 		if e != nil {
-			return nil, e
+			issues.Add(index, e)
+			continue
 		}
 		if seen[menu.Date] {
-			return nil, domain.Fail(domain.CodeInvalidInput, menu.Date, "Duplicate date")
+			issues.Add(index, domain.Fail(domain.CodeInvalidInput, menu.Date, "Duplicate date"))
 		}
 		seen[menu.Date] = true
 		menus = append(menus, menu)
+	}
+	if len(issues) > 0 {
+		return nil, issues
 	}
 	sort.Slice(menus, func(i, j int) bool { return menus[i].Date < menus[j].Date })
 	return write(s, ctx, func(r Repository) ([]domain.NurseryMenu, error) {

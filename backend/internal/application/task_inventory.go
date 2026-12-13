@@ -10,14 +10,19 @@ import (
 func (s *Service) EditTaskInventory(ctx context.Context, channel, id string, expected int64, items []RemindInventoryEdit) (*RemindInventoryEditResult, error) {
 	return write(s, ctx, func(r Repository) (*RemindInventoryEditResult, error) {
 		names := map[string]bool{}
-		for _, i := range items {
+		var issues domain.ItemErrors
+		for n, i := range items {
 			if strings.TrimSpace(i.Name) == "" {
-				return nil, domain.Fail(domain.CodeInvalidInput, "name", "Inventory name is required")
+				issues.Add(n, domain.Fail(domain.CodeInvalidInput, "name", "Inventory name is required"))
+				continue
 			}
 			if names[i.Name] {
-				return nil, domain.DuplicateName(i.Name)
+				issues.Add(n, domain.DuplicateName(i.Name))
 			}
 			names[i.Name] = true
+		}
+		if len(issues) > 0 {
+			return nil, issues
 		}
 		ch, e := getRemind(ctx, r, channel, true)
 		if e != nil {

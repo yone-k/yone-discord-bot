@@ -110,6 +110,7 @@ union OutputTaskState { "pending", "running", "retry_wait", "uncertain", "blocke
 union OutputTaskKind { "list_render", "inventory_render", "task_card", "reminder_notice", "list_deadline_notice", "operation_log", "delete_all", "thread_ensure", "nursery_menu_notice" }
 union OutputTargetKind { "task", "inventory" }
 union OutputCardMode { "normal", "update_selection", "delete_selection" }
+@doc("External clients should use ExternalApiClient to write without posting to Discord operation log threads.")
 union OutputOperationKind {
   "InitListButtonHandler", "AddListModalHandler", "EditListModalHandler",
   "RemindTaskAddModalHandler", "RemindTaskUpdateModalHandler", "RemindTaskUpdateOverrideModalHandler",
@@ -122,7 +123,7 @@ union OutputOperationKind {
   "InventoryDeleteModalHandler", "InventoryDeleteSelectMenuHandler", "RemindTaskUpdateSelectMenuHandler",
   "InitListCommand", "InitInventoryCommand", "InitRemindListCommand", "AddListCommand",
   "AddInventoryCommand", "UpdateInventoryCommand", "DeleteInventoryCommand", "AddRemindListCommand",
-  "LinkInventoryCommand", "UnlinkInventoryCommand", "DeleteAllMessageCommand", "reaction"
+  "LinkInventoryCommand", "UnlinkInventoryCommand", "DeleteAllMessageCommand", "reaction", "ExternalApiClient"
 }
 model OutputActorHeaders {
   @header("X-Actor-Id") actorId: Id;

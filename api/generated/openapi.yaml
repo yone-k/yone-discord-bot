@@ -4888,6 +4888,8 @@ components:
         - UnlinkInventoryCommand
         - DeleteAllMessageCommand
         - reaction
+        - ExternalApiClient
+      description: External clients should use ExternalApiClient to write without posting to Discord operation log threads.
     OutputRedrawInput:
       type: object
       required:

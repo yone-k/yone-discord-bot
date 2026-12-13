@@ -44,6 +44,19 @@ function discord(channelId: string): { client: Client; channel: Record<string, u
 
 describe('Discord adapters → real Go API → PostgreSQL 18', () => {
   beforeAll(async () => { fixture('SELECT 1'); await coreClient().assertReady(); });
+  it('renders external client writes without scheduling operation logs on success or conflict', async () => {
+    fixture('INSERT INTO list_channels(channel_id,list_title,operation_log_thread_id) VALUES(\'9303\',\'list\',\'9304\')');
+    const repository = new ApiListRepository();
+    const stale = await repository.snapshot('9303');
+    await asOperation('ExternalApiClient', async () => {
+      const item = await repository.append('9303', { name: '牛乳', category: null, until: null, isCompleted: false });
+      expect(item.name).toBe('牛乳');
+      expect(fixture('SELECT kind FROM output_tasks WHERE channel_id=\'9303\'')).toBe('list_render');
+      await expect(repository.save('9303', stale.editVersion, [])).rejects.toMatchObject({ code: 'conflict', status: 409 });
+    });
+    expect(fixture('SELECT success FROM operation_records WHERE channel_id=\'9303\' AND operation_kind=\'ExternalApiClient\' AND actor_id=\'900000\' ORDER BY success')).toBe('f\nt');
+    expect(fixture('SELECT count(*) FROM output_tasks WHERE channel_id=\'9303\' AND kind=\'operation_log\'')).toBe('0');
+  });
   it('timestamps list content edits and preserves the dates through position changes', async () => {
     fixture(`INSERT INTO list_channels(channel_id,list_title) VALUES('9301','list');
       INSERT INTO list_items(channel_id,name,position,created_at) VALUES('9301','old',0,NULL)`);

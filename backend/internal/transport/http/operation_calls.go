@@ -63,7 +63,11 @@ func matchesBusinessCall(operationID, kind string, params map[string]string, bod
 	if _, ok := headerlessBusinessCalls[operationID]; ok {
 		return kind == ""
 	}
-	if !slices.Contains(businessCallKinds[operationID], kind) {
+	kinds, registered := businessCallKinds[operationID]
+	if kind == "ExternalApiClient" {
+		return registered
+	}
+	if !slices.Contains(kinds, kind) {
 		return false
 	}
 	if operationID != "InitializeOutputs" && operationID != "RedrawOutputs" && operationID != "SetOutputCardView" {

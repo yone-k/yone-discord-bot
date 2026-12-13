@@ -26,6 +26,24 @@ func TestEveryGeneratedWriteHasAnOperationPolicy(t *testing.T) {
 	}
 }
 
+func TestExternalApiClientMatchesOnlyWritesWithOperationHeader(t *testing.T) {
+	spec, err := api.GetSwagger()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for path, item := range spec.Paths.Map() {
+		for method, operation := range item.Operations() {
+			if method == "GET" || method == "HEAD" {
+				continue
+			}
+			want := operation.Parameters.GetByInAndName("header", "X-Operation-Kind") != nil
+			if matchesBusinessCall(operation.OperationID, "ExternalApiClient", nil, nil) != want {
+				t.Errorf("%s %s: expected ExternalApiClient allowed=%v", method, path, want)
+			}
+		}
+	}
+}
+
 func TestOperationKindMustMatchTheBusinessCall(t *testing.T) {
 	for _, tc := range []struct {
 		kind, path, body string

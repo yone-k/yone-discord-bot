@@ -62,6 +62,7 @@ var operationDescriptions = map[OperationKind]OperationDescription{
 	"UnlinkInventoryCommand":                {"update", "在庫連動解除", false},
 	"DeleteAllMessageCommand":               {"delete", "全メッセージ削除", false},
 	"reaction":                              {"update", "リアクション", false},
+	"ExternalApiClient":                     {"external", "外部APIクライアント", false},
 	"outputctl":                             {"output", "出力管理", false},
 }
 

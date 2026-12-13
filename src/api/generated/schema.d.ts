@@ -710,6 +710,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sync-state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSyncState"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -765,6 +781,11 @@ export interface components {
             messageId: (string & components["schemas"]["Id"]) | null;
             listTitle: string;
             operationLogThreadId: (string & components["schemas"]["Id"]) | null;
+        };
+        ChannelVersion: {
+            channelId: components["schemas"]["Id"];
+            /** @description Opaque equality token for the channel and its ordered items or tasks. */
+            version: string;
         };
         CompleteTaskInput: {
             expectedRevision: components["schemas"]["Revision"];
@@ -1084,6 +1105,11 @@ export interface components {
             updatedAt: components["schemas"]["Timestamp"];
             revision: components["schemas"]["Revision"];
             position: components["schemas"]["NonnegativeInteger"];
+        };
+        SyncState: {
+            lists: components["schemas"]["ChannelVersion"][];
+            inventories: components["schemas"]["ChannelVersion"][];
+            reminders: components["schemas"]["ChannelVersion"][];
         };
         TaskDisplay: {
             channel: components["schemas"]["RemindChannel"];
@@ -6793,6 +6819,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ShortageResult"];
+                };
+            };
+            /** @description The server could not understand the request due to invalid syntax. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Access is unauthorized. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The server cannot find the requested resource. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The request conflicts with the current state of the server. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Client error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Service unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    getSyncState: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Core-Timeout-Ms"?: components["parameters"]["RequestOptions"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The request has succeeded. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SyncState"];
                 };
             };
             /** @description The server could not understand the request due to invalid syntax. */

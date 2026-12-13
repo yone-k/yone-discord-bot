@@ -21,6 +21,7 @@ func TestGeneratedDTOFieldsMatchContract(t *testing.T) {
 	}
 	values := []any{
 		AppendInventoryItemsInput{}, AppendInventoryItemsResult{},
+		ChannelVersion{}, SyncState{},
 		ApiError{}, InputViolation{}, ApplyInventoryItem{}, ExpectedRevisionInput{}, Health{},
 		LinkInventoryInput{}, ListChannelInput{}, InventoryChannelInput{}, RemindChannelInput{}, ReorderInput{}, ResolveInventoryInput{}, Shortage{}, ShortageResult{},
 		ListChannel{}, InventoryChannel{}, RemindChannel{}, ListChannelPatch{}, InventoryChannelPatch{}, RemindChannelPatch{},

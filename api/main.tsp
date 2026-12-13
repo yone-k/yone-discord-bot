@@ -184,6 +184,9 @@ model ApiError {
 model HealthUnavailable { @statusCode status: 503; @body body: Health; }
 @route("/health") @get @useAuth(NoAuth) op health(): Health | HealthUnavailable;
 
+@doc("The OpenAPI document for this Core API.")
+@route("/openapi.json") @get op getOpenAPI(...RequestOptions): Record<unknown> | Failure;
+
 model ChannelVersion {
   channelId: Id;
   @doc("Opaque equality token for the channel and its ordered items or tasks.")
